@@ -56,11 +56,17 @@ async function transcribeOpenAI(audio: Buffer, mimeType: string, language?: stri
   // Forcing "te" can transliterate English words into Telugu script; only pass when explicitly requested.
   if (language) form.append("language", language);
 
-  const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${config.keys.openai}` },
-    body: form,
-  });
+  let res: Response;
+  try {
+    res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${config.keys.openai}` },
+      body: form,
+      signal: AbortSignal.timeout(30_000),
+    });
+  } catch (e) {
+    throw new GatewayError(504, "UPSTREAM_TIMEOUT", `OpenAI transcription did not answer (${e instanceof Error ? e.name : "error"}).`);
+  }
   if (!res.ok) throw await upstreamError("OpenAI transcription", res);
   const data = (await res.json()) as { text?: string };
   return { text: (data.text ?? "").trim(), provider: "openai", model };

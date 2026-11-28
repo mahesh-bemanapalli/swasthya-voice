@@ -89,7 +89,6 @@ export function DoctorMode({ doctor, store, asrAvailable }: Props) {
         originalTranscript: original,
         correctedTranscript: working !== original ? working : undefined,
         extraction: approved,
-        summary: await recordSummary(approved),
         status: "verified",
       };
       await store.saveConsultation(c);
@@ -98,6 +97,12 @@ export function DoctorMode({ doctor, store, asrAvailable }: Props) {
       logActivity("Verified record saved", store.kind === "local" ? "on-device" : "cloud", store.kind === "local" ? "browser storage" : store.kind === "firestore-emulator" ? "Firestore (emulator)" : "Firestore");
       setHistory((h) => [c, ...h]);
       setPhase("saved");
+      // The one-line record summary is optional, so it is added after saving instead of making the doctor wait.
+      void recordSummary(approved).then((summary) => {
+        if (!summary) return;
+        const withSummary = { ...c, summary };
+        store.saveConsultation(withSummary).then(() => setHistory((h) => h.map((x) => (x.id === c.id ? withSummary : x))), () => {});
+      });
     } catch (e) {
       setError(`Could not save: ${e instanceof Error ? e.message : e}`);
     } finally {

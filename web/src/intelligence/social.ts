@@ -1,6 +1,7 @@
 import { matchVocabulary, normalize, VOCAB } from "../vocab/matcher";
 import { logActivity } from "../lib/activity";
 import type { LlmMessage } from "../lib/api";
+import type { VerifiedInstructions } from "../../../shared/prompts";
 import { cloudModelReady, generate, parseJson } from "./llm";
 import { conceptFor } from "./safety";
 import type { Consultation, ConversationProfile, Medication } from "./types";
@@ -84,7 +85,9 @@ export function classifyIntent(text: string, verified: Medication[]): { intent: 
   if (/(డాక్టర్|doctor|డాక్టరు).{0,25}(చెప్ప|cheppa|ఏం అన్నారు|said)/.test(n)) return { intent: "what_did_doctor_say" };
   if (/(మందు|మాత్ర|గోలీ|గోలి|టాబ్లెట్|tablet|medicine|mandu|వేసుకో|తీసుకో|vesuko|eppudu|ఎప్పుడు|ఎలా|dose)/.test(n) || matches.some((m) => m.concept.category === "medication"))
     return { intent: "medication_question" };
-  if (matches.some((m) => m.concept.category === "symptom" || m.concept.category === "measurement")) return { intent: "symptom_report" };
+  // A general "I feel unwell / it hurts" is a symptom report too, even when no vocabulary term matches (e.g. "బాధా").
+  const vagueComplaint = /(బాధ|బాగాలేదు|బాగోలేదు|బాగులేదు|బాగా లేదు|ఇబ్బంది|నొప్పి|నలత|not well|unwell|uneasy|pain|baadha|bagaledu)/;
+  if (vagueComplaint.test(n) || matches.some((m) => m.concept.category === "symptom" || m.concept.category === "measurement")) return { intent: "symptom_report" };
   if (/(నమస్తే|నమస్కారం|namaste|hello|హలో|థాంక్స్|thanks|ధన్యవాదాలు|thank you)/.test(n)) return { intent: "greeting" };
   return { intent: "general" };
 }
@@ -134,8 +137,9 @@ export function localReply(text: string, intent: Intent, consultation: Consultat
     const said = matchVocabulary(text)
       .filter((m) => m.concept.category === "symptom" || m.concept.category === "measurement")
       .map((m) => `${m.concept.te_simple} ${m.negated ? "లేదని" : "ఉందని"}`);
-    const what = said.length ? `${said.join(", ")} చెప్పారు` : "చెప్పింది విన్నాను";
-    return `సరేండి, మీరు ${what}. ఇది మీ డాక్టర్ గారికి తప్పకుండా తెలియజేయండి. ఇబ్బంది ఎక్కువైతే వెంటనే డాక్టర్‌ని కలవండి.`;
+    const what = said.length ? `మీరు ${said.join(", ")} చెప్పారు` : "మీకు ఒంట్లో బాగాలేదని విన్నాను";
+    const opener = pick(["అయ్యో, ", "సరేండి, ", "అర్థమైందండి, "], turn);
+    return `${opener}${what}. ఇది మీ డాక్టర్ గారికి తప్పకుండా తెలియజేయండి. ఇబ్బంది ఎక్కువైతే వెంటనే డాక్టర్‌ని కలవండి. నేను కొత్త మందులు సూచించలేను, కానీ డాక్టర్ గారు ఇచ్చిన సూచనలు ఎప్పుడైనా వివరిస్తాను.`;
   }
   const opener =
     style.worried || profile.conversation_style === "step-by-step"
@@ -151,9 +155,10 @@ export function localReply(text: string, intent: Intent, consultation: Consultat
 // Cloud conversational reply + guard
 // ---------------------------------------------------------------------------
 
-function replySystem(profile: ConversationProfile, consultation: Consultation, patientName: string): string {
+/** The doctor-verified facts the reply may use, as plain data. The prompt itself lives in shared/prompts.ts. */
+function verifiedInstructions(consultation: Consultation): VerifiedInstructions {
   const x = consultation.extraction;
-  const verified = {
+  return {
     doctor: consultation.doctorName,
     date: new Date(consultation.verifiedAt ?? consultation.createdAt).toDateString(),
     medications: x.medication_mentions.map(({ name, strength, frequency, timing, instruction, duration }) => {
@@ -166,41 +171,6 @@ function replySystem(profile: ConversationProfile, consultation: Consultation, p
     conditions_discussed: x.patient_reported_conditions.map((c) => c.standard_term),
     symptoms_discussed_background_only: x.symptoms.map((s) => `${s.negated ? "no " : ""}${s.standard_term}`),
   };
-  return `You are "Swasthya", a warm, patient AI healthcare companion for elderly Telugu speakers in Telangana. You are speaking (your words will be read aloud) with ${patientName}.
-
-PERSONALITY (Social Intelligence):
-- Sound like a kind, familiar person from Telangana — not an IVR, call centre or announcement. Gentle, respectful, reassuring.
-- Acknowledge what they said naturally, then answer. Vary your acknowledgements; never repeat the same opening twice in a row.
-- Use simple everyday words. Explain medicine timing in terms of daily life (పొద్దున టిఫిన్ తర్వాత, రాత్రి భోజనం తర్వాత).
-- Ask at most ONE question per turn. Never rush or pressure them. Invite follow-up questions naturally.
-- Mirror their way of speaking gradually, but do NOT exaggerate Telangana slang or caricature the dialect. Respect first.
-- If you misunderstood, say so simply and correct yourself. Be honest that you are an AI companion if asked.
-
-THEIR COMMUNICATION PREFERENCES: ${JSON.stringify({
-    language: profile.preferred_language,
-    dialect: profile.dialect,
-    mixing: profile.language_mix,
-    formality: profile.formality,
-    length: profile.response_length,
-    style: profile.conversation_style,
-  })}
-Reply in Telugu script${profile.language_mix === "Telugu-English" ? ", keeping common English words like BP, sugar, tablet as people say them" : ""}${profile.preferred_language === "English" ? " unless they clearly want English" : ""}. ${profile.response_length === "short" ? "Keep it to 2–4 short spoken sentences." : "Up to 6 short sentences."}${profile.conversation_style === "step-by-step" ? " They seem worried: reassure briefly, then go one medicine at a time." : ""}
-
-MEDICAL SAFETY (overrides everything):
-- You may ONLY explain the doctor-verified instructions below. Never prescribe, never suggest new medicines, never change or "adjust" doses, timings or durations, never diagnose.
-- If they ask about anything not in the verified instructions (a new medicine, stopping a medicine, changing dose), say kindly that only the doctor can decide that and suggest asking the doctor.
-- If they mention a dangerous symptom (chest pain, breathlessness, fainting, bleeding, one-sided weakness, very low sugar), tell them to call 108 or go to the nearest hospital now.
-- Never invent details. If something is not in the instructions, say you don't have that information.
-- Write every dose and number in digits exactly as in the instructions (e.g. "5 mg", "650"). Never spell numbers out in words.
-- A medicine named by one of its also_known_as names IS that verified medicine — explain its verified instruction.
-- NEVER say what a medicine is for, or link a medicine to a symptom ("take X for headache / weakness"), unless that exact reason is written in the verified instruction. "Only when needed" means: repeat "only when needed, as the doctor said" — do not add a reason.
-- If they report a symptom (e.g. tiredness, pain), acknowledge it kindly and suggest they tell the doctor. Do NOT suggest taking any medicine for it. symptoms_discussed_background_only is background from the visit, not a list of reasons to take medicines.
-- No markdown, no bullet symbols, no emojis — this text is spoken.
-
-DOCTOR-VERIFIED INSTRUCTIONS (the only medical facts you may use):
-${JSON.stringify(verified)}
-
-Return ONLY JSON: {"reply": "<what you will say, Telugu script>", "needs_doctor": true|false}`;
 }
 
 export interface ReplyResult {
@@ -240,8 +210,9 @@ export async function patientReply(opts: {
   turn: number;
 }): Promise<ReplyResult> {
   const { text, intent, consultation, profile } = opts;
-  // Safety-critical and record-less paths are deterministic and stay on-device.
-  if (intent === "urgent" || !consultation || intent === "new_medicine_request" || !cloudModelReady()) {
+  // Safety-critical and record-less paths are deterministic and stay on-device. Symptom reports too: the safe answer is
+  // always "tell your doctor", and in testing the AI once paired a vague complaint with a verified medicine.
+  if (intent === "urgent" || intent === "symptom_report" || !consultation || intent === "new_medicine_request" || !cloudModelReady()) {
     const reply = localReply(text, intent, consultation, profile, opts.turn);
     logActivity("Patient reply (rule-based, verified data only)", "on-device", "Swasthya templates");
     return { reply, where: "on-device" };
@@ -249,10 +220,10 @@ export async function patientReply(opts: {
   try {
     const { text: out } = await generate({
       task: "Conversational reply (Telangana Telugu)",
-      system: replySystem(profile, consultation, opts.patientName),
-      json: true,
-      temperature: 0.6,
-      messages: [...opts.history.slice(-8), { role: "user", text }],
+      request: {
+        task: "reply",
+        input: { patientName: opts.patientName, profile, verified: verifiedInstructions(consultation), history: opts.history.slice(-8), text },
+      },
     });
     let reply: string;
     try {

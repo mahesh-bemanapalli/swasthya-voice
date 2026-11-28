@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import express, { type NextFunction, type Request, type Response } from "express";
@@ -8,6 +9,7 @@ import { GatewayError, notConfigured } from "./errors.js";
 import { transcribe } from "./providers/asr.js";
 import { synthesize, type Speed, type VoiceId } from "./providers/tts.js";
 import { firstText, geminiGenerateWithFallback } from "./providers/gemini.js";
+import { buildPrompt, InvalidLlmRequest, sanitizeLlmRequest } from "../../shared/prompts.js";
 
 const app = express();
 app.disable("x-powered-by");
@@ -15,17 +17,57 @@ app.use(cors({ origin: [/^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:
 app.use(express.json({ limit: "1mb" }));
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });
 
-// --- tiny per-IP rate limit so a public demo link cannot burn through provider quota ---
-const hits = new Map<string, { n: number; reset: number }>();
-function rateLimit(req: Request, _res: Response, next: NextFunction) {
-  const key = req.ip ?? "unknown";
-  const now = Date.now();
-  const h = hits.get(key);
-  if (!h || h.reset < now) hits.set(key, { n: 1, reset: now + 60_000 });
-  else if (++h.n > 60) return next(new GatewayError(429, "RATE_LIMITED", "Too many requests. Please wait a minute."));
+// --- protection for a public demo link (only the routes that spend provider quota) ---
+// Behind a load balancer (Azure/Render) every request comes from the proxy, so the visitor's own address must be
+// read from X-Forwarded-For; TRUST_PROXY=1 says "trust exactly one proxy hop". Off locally, so it cannot be spoofed.
+if (config.security.trustProxy > 0) app.set("trust proxy", config.security.trustProxy);
+
+const AI_ROUTES = ["/api/asr", "/api/tts", "/api/llm"];
+
+/** Optional shared code for the demo (DEMO_ACCESS_CODE). Compared in constant time. */
+function accessCode(req: Request, _res: Response, next: NextFunction) {
+  const expected = config.security.accessCode;
+  if (!expected) return next();
+  const given = Buffer.from(String(req.get("x-access-code") ?? ""));
+  const want = Buffer.from(expected);
+  if (given.length !== want.length || !crypto.timingSafeEqual(given, want)) {
+    return next(new GatewayError(401, "ACCESS_CODE_REQUIRED", "This demo needs an access code."));
+  }
   next();
 }
-app.use("/api", rateLimit);
+
+const perMinute = new Map<string, { n: number; reset: number }>();
+const perDay = new Map<string, { n: number; reset: number }>();
+function bump(map: Map<string, { n: number; reset: number }>, key: string, windowMs: number): number {
+  const now = Date.now();
+  const h = map.get(key);
+  if (!h || h.reset < now) {
+    map.set(key, { n: 1, reset: now + windowMs });
+    return 1;
+  }
+  return ++h.n;
+}
+function rateLimit(req: Request, _res: Response, next: NextFunction) {
+  const key = req.ip ?? "unknown";
+  if (bump(perMinute, key, 60_000) > config.security.perMinute) {
+    return next(new GatewayError(429, "RATE_LIMITED", "Too many requests. Please wait a minute."));
+  }
+  if (bump(perDay, key, 86_400_000) > config.security.perDay) {
+    return next(new GatewayError(429, "DAILY_LIMIT", "Daily demo limit reached for this device. Please try again tomorrow."));
+  }
+  next();
+}
+// Forget old visitors so the maps cannot grow without bound.
+setInterval(() => {
+  const now = Date.now();
+  for (const m of [perMinute, perDay]) for (const [k, v] of m) if (v.reset < now) m.delete(k);
+}, 600_000).unref();
+
+app.use(AI_ROUTES, accessCode, rateLimit);
+// Lets the web app check a typed access code without spending any provider quota.
+app.get("/api/access", accessCode, rateLimit, (_req, res) => {
+  res.json({ ok: true });
+});
 
 const asyncRoute =
   (fn: (req: Request, res: Response) => Promise<void>) => (req: Request, res: Response, next: NextFunction) =>
@@ -72,6 +114,7 @@ app.get("/api/config", (_req, res) => {
           : null,
     emulators: storage === "firestore-emulator" ? { host: f.emulatorHost, firestorePort: f.firestorePort, authPort: f.authPort } : null,
     aiLogic: f.aiLogicEnabled && realConfig ? { config: realConfig, model: config.gemini.model } : null,
+    accessRequired: Boolean(config.security.accessCode),
     health: healthReport(),
   });
 });
@@ -82,14 +125,27 @@ app.post(
   asyncRoute(async (req, res) => {
     const file = req.file;
     if (!file?.buffer?.length) throw new GatewayError(400, "NO_AUDIO", "No audio received. Please record again.");
-    const provider = pickProvider(availableAsr(), config.asr.preferred, String(req.body?.provider ?? ""));
+    const requested = String(req.body?.provider ?? "");
+    const provider = pickProvider(availableAsr(), config.asr.preferred, requested);
     if (!provider) throw notConfigured("Speech recognition", "Set OPENAI_API_KEY or GEMINI_API_KEY in .env.");
     const started = Date.now();
     const language = typeof req.body?.language === "string" && /^[a-z]{2}$/.test(req.body.language) ? req.body.language : undefined;
     // Benchmarks may pin a Gemini model by name; anything else is ignored.
     const model = typeof req.body?.model === "string" && /^gemini-[\w.-]{1,60}$/.test(req.body.model) ? req.body.model : undefined;
-    const result = await transcribe(provider, file.buffer, file.mimetype || "audio/wav", language, model);
+    let result;
+    let fallbackFrom: string | undefined;
+    try {
+      result = await transcribe(provider, file.buffer, file.mimetype || "audio/wav", language, model);
+    } catch (e) {
+      // Fall back to the other provider (e.g. Whisper quota/rate limit → Gemini), unless a benchmark pinned one.
+      const other = availableAsr().find((p) => p !== provider);
+      if (requested || model || !other) throw e;
+      console.warn(`[gateway] ASR ${provider} failed (${e instanceof Error ? e.message : e}); falling back to ${other}`);
+      fallbackFrom = provider;
+      result = await transcribe(other, file.buffer, file.mimetype || "audio/wav", language);
+    }
     const ms = Date.now() - started;
+    if (fallbackFrom) res.setHeader("X-ASR-Fallback-From", fallbackFrom);
     if (config.asr.saveAudioDir && !model) {
       // Opt-in test capture (ASR_SAVE_AUDIO_DIR). Saved locally only, for benchmarking recognisers on real voices.
       const stamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -101,7 +157,7 @@ app.post(
         console.warn("[gateway] could not save test audio:", e instanceof Error ? e.message : e);
       }
     }
-    res.json({ ...result, ms });
+    res.json({ ...result, ms, ...(fallbackFrom ? { fallbackFrom } : {}) });
   }),
 );
 
@@ -125,26 +181,27 @@ app.post(
   }),
 );
 
-/** Cloud Gemini fallback used when Firebase AI Logic is not configured. Model is fixed server-side. */
+/**
+ * Gemini for the Medical and Social layers. The browser names a fixed task and sends plain data; the prompt is
+ * built here (shared/prompts.ts), so the endpoint cannot be used as a general chatbot on our key.
+ */
 app.post(
   "/api/llm",
   asyncRoute(async (req, res) => {
     if (!config.keys.gemini) throw notConfigured("Gemini", "Set GEMINI_API_KEY in .env or enable Firebase AI Logic.");
-    const system = String(req.body?.system ?? "").slice(0, 20_000);
-    const messages = Array.isArray(req.body?.messages) ? req.body.messages.slice(-20) : [];
-    if (!messages.length) throw new GatewayError(400, "NO_MESSAGES", "No prompt supplied.");
-    const contents = messages.map((m: { role?: string; text?: string }) => ({
-      role: m.role === "model" ? "model" : "user",
-      parts: [{ text: String(m.text ?? "").slice(0, 20_000) }],
-    }));
+    let request;
+    try {
+      request = sanitizeLlmRequest(req.body);
+    } catch (e) {
+      if (e instanceof InvalidLlmRequest) throw new GatewayError(400, "INVALID_TASK", e.message);
+      throw e;
+    }
+    const prompt = buildPrompt(request);
     const started = Date.now();
     const { response: r, model } = await geminiGenerateWithFallback([config.gemini.model, ...config.gemini.fallbacks], {
-      systemInstruction: system ? { parts: [{ text: system }] } : undefined,
-      contents,
-      generationConfig: {
-        temperature: typeof req.body?.temperature === "number" ? Math.min(Math.max(req.body.temperature, 0), 1) : 0.2,
-        ...(req.body?.json ? { responseMimeType: "application/json" } : {}),
-      },
+      systemInstruction: { parts: [{ text: prompt.system }] },
+      contents: prompt.messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+      generationConfig: { temperature: prompt.temperature, ...(prompt.json ? { responseMimeType: "application/json" } : {}) },
     });
     res.json({ text: firstText(r), model, ms: Date.now() - started });
   }),

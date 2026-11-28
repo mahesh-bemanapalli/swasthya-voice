@@ -57,6 +57,14 @@ export const config = {
     fallbacks: list(env("GEMINI_FALLBACK_MODELS", "gemini-3.5-flash,gemini-flash-latest,gemini-3.6-flash")),
   },
 
+  // Public-hosting protection. Set TRUST_PROXY=1 behind Azure/Render so each visitor's own address is used.
+  security: {
+    trustProxy: Number(env("TRUST_PROXY", "0")),
+    perMinute: Number(env("RATE_LIMIT_PER_MINUTE", "30")),
+    perDay: Number(env("DAILY_LIMIT_PER_VISITOR", "300")),
+    accessCode: env("DEMO_ACCESS_CODE"),
+  },
+
   firebase: {
     useEmulators: flag("FIREBASE_USE_EMULATORS"),
     emulatorHost: env("FIREBASE_EMULATOR_HOST", "localhost"),

@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { ApiError, transcribeAudio } from "../lib/api";
 import { startActivity } from "../lib/activity";
 import { useRecorder } from "../lib/audio";
+import { recordHearing } from "../lib/hearing";
 import { Notice, Spinner } from "./ui";
 
 interface Props {
@@ -21,7 +22,10 @@ export function Recorder({ asrAvailable, onTranscript, size = "md", label = "Tap
       const finish = startActivity("Speech recognition", "cloud", "gateway ASR");
       try {
         const r = await transcribeAudio(wav);
-        finish("done", `${(wav.size / 1024).toFixed(0)} KB audio`, { provider: `${r.provider} · ${r.model}` });
+        finish("done", r.fallbackFrom ? `${r.fallbackFrom} unavailable → used ${r.provider}` : `${(wav.size / 1024).toFixed(0)} KB audio`, {
+          provider: `${r.provider === "openai" ? "Whisper" : r.provider} · ${r.model}`,
+        });
+        recordHearing({ provider: r.provider, model: r.model, fallbackFrom: r.fallbackFrom });
         if (!r.text) throw new Error("No speech was recognised. Please try again a little closer to the microphone.");
         onTranscript(r.text);
       } catch (e) {

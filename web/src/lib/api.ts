@@ -1,3 +1,5 @@
+import type { ChatTurn, LlmRequest } from "../../../shared/prompts";
+
 export interface Health {
   ok: boolean;
   asr: { active: string | null; available: string[] };
@@ -18,6 +20,8 @@ export interface AppConfig {
   firebase: FirebaseWebConfig | null;
   emulators: { host: string; firestorePort: number; authPort: number } | null;
   aiLogic: { config: FirebaseWebConfig; model: string } | null;
+  /** The demo is protected by DEMO_ACCESS_CODE on the server. */
+  accessRequired?: boolean;
   health: Health;
 }
 
@@ -31,6 +35,38 @@ export class ApiError extends Error {
   }
 }
 
+// ---------- optional demo access code ----------
+const CODE_KEY = "swasthya-access-code";
+let accessCode = "";
+try {
+  accessCode = localStorage.getItem(CODE_KEY) ?? "";
+} catch {
+  /* storage blocked: the code is asked for each visit */
+}
+const deniedListeners = new Set<() => void>();
+export const hasAccessCode = () => Boolean(accessCode);
+export function onAccessDenied(fn: () => void): () => void {
+  deniedListeners.add(fn);
+  return () => deniedListeners.delete(fn);
+}
+function setAccessCode(code: string) {
+  accessCode = code;
+  try {
+    if (code) localStorage.setItem(CODE_KEY, code);
+    else localStorage.removeItem(CODE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+const authHeaders = (): Record<string, string> => (accessCode ? { "X-Access-Code": accessCode } : {});
+
+/** Check a typed code with the server (spends no AI quota). Saves it when correct. */
+export async function submitAccessCode(code: string): Promise<boolean> {
+  const res = await fetch("/api/access", { headers: { "X-Access-Code": code.trim() } });
+  if (res.ok) setAccessCode(code.trim());
+  return res.ok;
+}
+
 async function check(res: Response): Promise<Response> {
   if (res.ok) return res;
   let code = "HTTP_" + res.status;
@@ -38,6 +74,10 @@ async function check(res: Response): Promise<Response> {
   try {
     const body = (await res.json()) as { error?: { code?: string; message?: string } };
     code = body.error?.code ?? code;
+    if (code === "ACCESS_CODE_REQUIRED") {
+      setAccessCode("");
+      deniedListeners.forEach((l) => l());
+    }
     message = body.error?.message ?? message;
   } catch {
     /* non-JSON error body */
@@ -68,32 +108,30 @@ export async function fetchConfig(): Promise<AppConfig> {
   }
 }
 
-export async function transcribeAudio(wav: Blob, provider?: string): Promise<{ text: string; provider: string; model: string; ms: number }> {
+export async function transcribeAudio(wav: Blob, provider?: string): Promise<{ text: string; provider: string; model: string; ms: number; fallbackFrom?: string }> {
   const form = new FormData();
   form.append("audio", wav, "speech.wav");
   if (provider) form.append("provider", provider);
-  const res = await check(await fetch("/api/asr", { method: "POST", body: form }));
+  const res = await check(await fetch("/api/asr", { method: "POST", headers: authHeaders(), body: form }));
   return res.json();
 }
 
 export async function synthesizeSpeech(text: string, voice: "A" | "B" | "C", speed: "slow" | "normal"): Promise<{ audio: Blob; provider: string; voice: string }> {
   const res = await check(
-    await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, voice, speed }) }),
+    await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ text, voice, speed }) }),
   );
   return { audio: await res.blob(), provider: res.headers.get("X-Provider") ?? "?", voice: res.headers.get("X-Voice") ?? "?" };
 }
 
-export interface LlmMessage {
-  role: "user" | "model";
-  text: string;
-}
+export type LlmMessage = ChatTurn;
 
-export async function gatewayLlm(system: string, messages: LlmMessage[], json: boolean, temperature = 0.2): Promise<string> {
+/** Ask the gateway to run one of the fixed AI tasks; it builds the prompt server-side. */
+export async function gatewayLlm(request: LlmRequest): Promise<string> {
   const res = await check(
     await fetch("/api/llm", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ system, messages, json, temperature }),
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify(request),
     }),
   );
   return ((await res.json()) as { text: string }).text;

@@ -1,0 +1,6 @@
+{
+  "name": "swasthya-shared",
+  "private": true,
+  "type": "module",
+  "description": "Code shared by the web app and the gateway (AI prompts)."
+}

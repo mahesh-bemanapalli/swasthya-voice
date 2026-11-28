@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type AI } from "firebase/ai";
-import { gatewayLlm, type AppConfig, type LlmMessage } from "../lib/api";
+import { gatewayLlm, type AppConfig } from "../lib/api";
+import { buildPrompt, type LlmRequest } from "../../../shared/prompts";
 import { startActivity, type Where } from "../lib/activity";
 
 /**
@@ -49,11 +50,10 @@ export class NoModelError extends Error {
 }
 
 export interface GenerateOptions {
+  /** Label shown in the "How this was processed" panel. */
   task: string;
-  system: string;
-  messages: LlmMessage[];
-  json?: boolean;
-  temperature?: number;
+  /** A fixed task + plain data. Prompts are built from shared/prompts.ts (by the gateway, or here for Firebase). */
+  request: LlmRequest;
   /** Light, low-risk tasks may run on-device when the browser supports it. Medical tasks never do. */
   preferOnDevice?: boolean;
 }
@@ -75,14 +75,15 @@ export async function generate(o: GenerateOptions): Promise<GenerateResult> {
 }
 
 async function viaFirebase(o: GenerateOptions): Promise<GenerateResult> {
-  const generationConfig = { temperature: o.temperature ?? 0.2, ...(o.json ? { responseMimeType: "application/json" } : {}) };
+  const p = buildPrompt(o.request);
+  const generationConfig = { temperature: p.temperature, ...(p.json ? { responseMimeType: "application/json" } : {}) };
   const model = o.preferOnDevice
     ? // On-device (Gemini Nano) has no system role in every browser, so the instruction is folded into the prompt.
       getGenerativeModel(ai!, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: { model: aiModel, generationConfig } })
-    : getGenerativeModel(ai!, { model: aiModel, systemInstruction: o.system, generationConfig });
-  const contents = o.messages.map((m, i) => ({
+    : getGenerativeModel(ai!, { model: aiModel, systemInstruction: p.system, generationConfig });
+  const contents = p.messages.map((m, i) => ({
     role: m.role,
-    parts: [{ type: "text" as const, text: o.preferOnDevice && i === 0 ? `${o.system}\n\n${m.text}` : m.text }],
+    parts: [{ type: "text" as const, text: o.preferOnDevice && i === 0 ? `${p.system}\n\n${m.text}` : m.text }],
   }));
   const finish = startActivity(o.task, o.preferOnDevice ? "on-device" : "cloud", "Firebase AI Logic");
   try {
@@ -99,7 +100,7 @@ async function viaFirebase(o: GenerateOptions): Promise<GenerateResult> {
 async function viaGateway(o: GenerateOptions): Promise<GenerateResult> {
   const finish = startActivity(o.task, "cloud", "Gemini · gateway");
   try {
-    const text = await gatewayLlm(o.system, o.messages, Boolean(o.json), o.temperature);
+    const text = await gatewayLlm(o.request);
     finish("done");
     return { text, where: "cloud", provider: "Gemini · gateway" };
   } catch (e) {

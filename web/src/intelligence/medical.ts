@@ -5,32 +5,7 @@ import { cloudModelReady, generate, parseJson } from "./llm";
 import { mergeWithSafety } from "./safety";
 import { emptyExtraction, uid, type Extraction, type Finding, type Measurement, type Medication, type Source } from "./types";
 
-const EXTRACTION_SYSTEM = `You are the Medical Intelligence layer of "Swasthya Voice", a Telugu (Telangana) healthcare voice assistant.
-You receive a transcript of what a DOCTOR or PATIENT said. It may mix Telugu script, Roman Telugu, Telangana colloquial Telugu and English.
-Convert it into structured information for a doctor to REVIEW. You never make clinical decisions.
-
-Hard rules:
-1. Never invent information. Only extract what is actually said. If a detail is not said, leave it null and list it in missing_information.
-2. Keep "original_phrase" as the exact words from the transcript (same script), not a translation.
-3. Preserve negation: "జ్వరం లేదు" / "fever ledu" / "no fever" => negated: true. Expressions whose meaning includes "not" (e.g. "ఊపిరి ఆడటం లేదు" = breathing difficulty, "ఒళ్ళు సక్కగా లేదు" = feeling unwell/body aches) are NOT negations of the symptom.
-4. Never turn a symptom into a diagnosis. Never mark anything as confirmed; the doctor confirms later.
-5. Medicine "name": if the spoken word clearly matches a medication in the vocabulary hints (e.g. "అమ్లోడిపిన్" = Amlodipine, "డోలో" = Paracetamol), write that standard English name; otherwise write it exactly as heard in Latin letters and add it to uncertain_items. Never guess a different medicine. Copy strengths and numbers exactly as spoken; never invent a unit or dose. The spoken words always go in original_phrase.
-6. A medication mention is NOT a verified prescription.
-7. source must be one of: "patient_reported" (what the patient says or "patient ki X undi" history), "doctor_stated" (doctor's own observation/instruction), "measured" (a reading with a number), "ai_inferred" (your interpretation; use sparingly).
-8. Use the provided vocabulary hints to normalise colloquial expressions to standard concepts (concept = snake_case id, standard_term = English).
-
-Return ONLY JSON with exactly these keys:
-{
-  "patient_reported_conditions": [{"concept": str, "standard_term": str, "original_phrase": str, "status": "previously reported"|"suspected"|"denied", "source": str}],
-  "symptoms": [{"concept": str, "standard_term": str, "original_phrase": str, "negated": bool, "duration": str|null, "certainty": "clear"|"uncertain", "source": str}],
-  "medication_mentions": [{"name": str, "strength": str|null, "frequency": str|null, "timing": str|null, "instruction": str|null, "duration": str|null, "original_phrase": str}],
-  "measurements": [{"name": str, "value": str, "unit": str, "original_phrase": str}],
-  "allergies": [{"concept": str, "standard_term": str, "original_phrase": str, "negated": bool}],
-  "advice": [str],
-  "missing_information": [str],
-  "uncertain_items": [str]
-}
-Write standard_term, name, frequency, timing, instruction, duration and advice in plain English (e.g. "twice daily", "morning and night", "after food", "3 days"), even when the transcript is in Telugu. Only original_phrase keeps the transcript's own words and script.`;
+// The extraction prompt lives in shared/prompts.ts (built by the gateway, never sent from the browser).
 
 type Raw = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === "string" && v.trim() && v.trim().toLowerCase() !== "null" ? v.trim() : undefined);
@@ -104,15 +79,7 @@ export function extractMedicalInfo(transcript: string, speaker: "doctor" | "pati
       const hints = relevantVocabulary(matchVocabulary(transcript));
       const { text } = await generate({
         task: "Medical context extraction",
-        system: EXTRACTION_SYSTEM,
-        json: true,
-        temperature: 0,
-        messages: [
-          {
-            role: "user",
-            text: `Speaker: ${speaker.toUpperCase()}\nVocabulary hints (relevant entries only): ${JSON.stringify(hints)}\n\nTranscript:\n"""${transcript}"""`,
-          },
-        ],
+        request: { task: "extract", input: { transcript, speaker, hints } },
       });
       const cloud = coerce(parseJson<Raw>(text), speaker);
       const merged = mergeWithSafety(cloud, local, transcript, speaker);
@@ -135,13 +102,7 @@ export async function recordSummary(x: Extraction): Promise<string | undefined> 
   };
   if (!cloudModelReady()) return undefined;
   try {
-    const { text } = await generate({
-      task: "One-line record summary",
-      preferOnDevice: true,
-      temperature: 0,
-      system: "Write ONE short neutral English sentence summarising these consultation facts for a clinical record. Do not add facts, diagnoses or advice.",
-      messages: [{ role: "user", text: JSON.stringify(facts) }],
-    });
+    const { text } = await generate({ task: "One-line record summary", preferOnDevice: true, request: { task: "summary", input: facts } });
     return text.trim().split("\n")[0];
   } catch {
     return undefined;

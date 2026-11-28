@@ -10,6 +10,24 @@ Built for **Build for Bharat – Hackathon 2026**. This is a prototype, not a cl
 
 ---
 
+## For judges
+
+| | |
+|---|---|
+| **Run it** | `docker compose up --build` → open **http://localhost:8080** (first build ~5–10 min). No keys needed. |
+| **Live demo** | _Link and access code are in the submission form._ The first visit may take ~20 s to wake up. |
+| **Demo video** | _Link in the submission form._ Recorded with all AI keys enabled. |
+| **Best browser** | Microsoft Edge (free Telugu voice; microphone). |
+
+**Without API keys** (as you will run it), the full flow still works: pick a doctor sample phrase → on-device medical
+extraction (symptoms, medicines, doses, durations, negation, red flags) → doctor review → choose patient → approve →
+sign in as that patient → Telugu explanations of only the verified instructions, refusal of dose changes, 108
+escalation, patient privacy. Each missing key is listed in the **Setup status** panel.
+
+**With keys** (`.env`, see below), you also get the microphone (OpenAI Whisper, with Gemini as backup), Gemini medical
+understanding, natural Telangana Telugu replies and Gemini voice. The **How this was processed** panel shows which
+engine ran each step.
+
 ## Quick start (one command)
 
 Requirements: [Docker Desktop](https://www.docker.com/products/docker-desktop/).

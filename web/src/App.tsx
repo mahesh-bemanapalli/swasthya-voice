@@ -3,7 +3,8 @@ import { ProcessingPanel } from "./components/ProcessingPanel";
 import { Button, Notice, Spinner } from "./components/ui";
 import { cloudModelConfigured, initLlm, llmProviderName, onDeviceModelAvailable } from "./intelligence/llm";
 import type { UserProfile } from "./intelligence/types";
-import { fetchConfig, type AppConfig } from "./lib/api";
+import { fetchConfig, hasAccessCode, onAccessDenied, submitAccessCode, type AppConfig } from "./lib/api";
+import { engineName, useLastHearing } from "./lib/hearing";
 import { clearActivity, useOnline } from "./lib/activity";
 import { DEMO_ACCOUNTS, type DemoAccount } from "./lib/demoAccounts";
 import { createStore, type Store } from "./lib/store";
@@ -25,12 +26,17 @@ export default function App() {
   const [nano, setNano] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
   const online = useOnline();
+  const lastHearing = useLastHearing();
+  const [needCode, setNeedCode] = useState(false);
+
+  useEffect(() => onAccessDenied(() => setNeedCode(true)), []);
 
   useEffect(() => {
     (async () => {
       const c = await fetchConfig();
       initLlm(c);
       setCfg(c);
+      if (c.accessRequired && !hasAccessCode()) setNeedCode(true);
       setStore(await createStore(c));
       setNano(await onDeviceModelAvailable());
     })().catch((e) => setError(String(e)));
@@ -72,6 +78,17 @@ export default function App() {
   const asrAvailable = h.asr.available.length > 0 && online;
   const ttsAvailable = h.tts.available.length > 0;
 
+  // Show what actually answered the last recording, not just the configured first choice.
+  const configured = engineName(h.asr.active);
+  const backup = h.asr.active === "openai" && h.asr.available.includes("gemini") ? " (Gemini backup)" : "";
+  const hearingLabel = lastHearing?.fallbackFrom
+    ? `Hearing: ${engineName(lastHearing.provider)} (${engineName(lastHearing.fallbackFrom)} unavailable)`
+    : lastHearing
+      ? `Hearing: ${engineName(lastHearing.provider)}`
+      : `Hearing: ${configured}${backup}`;
+
+  if (needCode) return <AccessGate onDone={() => setNeedCode(false)} />;
+
   return (
     <div className="min-h-screen">
       <header className="border-b border-stone-200 bg-white">
@@ -85,7 +102,7 @@ export default function App() {
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-2 text-xs">
             <StatusChip ok={online} label={online ? "Online" : "Offline"} />
-            <StatusChip ok={asrAvailable} label={`Hearing: ${h.asr.active ?? "off"}`} />
+            <StatusChip ok={asrAvailable} warn={Boolean(lastHearing?.fallbackFrom)} label={hearingLabel} />
             <StatusChip ok={cloudModelConfigured()} label={`Medical: ${cloudModelConfigured() ? llmProviderName() : "on-device only"}`} />
             <StatusChip ok={ttsAvailable} label={`Voice: ${h.tts.active ?? "browser"}`} />
             <StatusChip ok={nano} label={nano ? "On-device model ready" : "No on-device model"} />
@@ -100,6 +117,9 @@ export default function App() {
           </div>
         </div>
       </header>
+      <div className="border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-center text-xs text-amber-900">
+        Demo prototype — please don&apos;t enter real patient information. <span className="te">స్వాస్థ్య ఒక AI సహాయకురాలు, డాక్టర్ కాదు.</span>
+      </div>
 
       <main className="mx-auto max-w-7xl space-y-4 px-4 py-5">
         {(showConfig || (!user && h.missing.length > 0)) && (
@@ -140,10 +160,49 @@ export default function App() {
   );
 }
 
-function StatusChip({ ok, label }: { ok: boolean; label: string }) {
+function AccessGate({ onDone }: { onDone: () => void }) {
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!code.trim()) return setErr("Enter the access code first.");
+    setBusy(true);
+    setErr(null);
+    try {
+      if (await submitAccessCode(code)) onDone();
+      else setErr("That code didn’t work. Check it and try again.");
+    } catch {
+      setErr("Could not reach the server. Try again in a moment.");
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${ok ? "bg-emerald-50 text-emerald-800" : "bg-stone-100 text-stone-500"}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${ok ? "bg-emerald-500" : "bg-stone-400"}`} />
+    <div className="flex min-h-screen items-center justify-center px-4">
+      <form onSubmit={submit} className="w-full max-w-sm space-y-3 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+        <div className="text-lg font-semibold text-stone-900">Swasthya Voice demo</div>
+        <p className="text-sm text-stone-600">Enter the access code you were given with this link.</p>
+        <input
+          autoFocus
+          className="w-full rounded-xl border border-stone-300 px-3 py-2 text-base focus:border-teal-600 focus:outline-none"
+          placeholder="Access code"
+          value={code}
+          onChange={(e) => (setCode(e.target.value), setErr(null))}
+        />
+        {err && <p className="text-sm text-rose-700">{err}</p>}
+        <Button type="submit" disabled={busy} className="w-full">
+          {busy ? <Spinner /> : null} Continue
+        </Button>
+      </form>
+    </div>
+  );
+}
+
+function StatusChip({ ok, label, warn }: { ok: boolean; label: string; warn?: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${warn ? "bg-amber-50 text-amber-900" : ok ? "bg-emerald-50 text-emerald-800" : "bg-stone-100 text-stone-500"}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${warn ? "bg-amber-500" : ok ? "bg-emerald-500" : "bg-stone-400"}`} />
       {label}
     </span>
   );

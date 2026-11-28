@@ -47,6 +47,7 @@ Phase 4 Reliability/submit  ██████░░░░   60%  ◀ YOU ARE HE
 | 2.4 | Doctor review / correct / approve / save | ✅ | Saved to browser storage; **Firestore emulator untested** (needs Docker) |
 | 2.5 | ASR benchmark on real Telangana speech | 🟡 | Gemini models compared on 4 real clips (`eval/compare-asr.mjs`): **flash-lite + hints wins** (accurate, ~2 s); `3.5-transcribe` garbled "జ్వరం" and slang; `3.5-flash` 7–20 s. Whisper not compared (no OpenAI key) |
 | 2.6 | Mixed-script vocabulary ("BP ఎక్కువ ఉంది", "food తర్వాత") | ✅ | 24 variants added after mic test |
+| 2.7 | OpenAI Whisper as primary speech recognition | 🟡 | Key added (Audio-only permission); gateway prefers Whisper with automatic **Gemini fallback** (tested). **Blocked: OpenAI account has $0 credit → `insufficient_quota`.** Needs a small prepaid top-up, then benchmark |
 
 ## Phase 3 — Patient mode, social intelligence & voice
 
@@ -74,7 +75,7 @@ Phase 4 Reliability/submit  ██████░░░░   60%  ◀ YOU ARE HE
 | 4.3 | Firestore emulator + security rules (patient isolation) | ✅ | Full flow saved/read via emulator. Rules attacked directly: **8/8 pass** (other patient's records, listing all, anonymous access, fake writes, self-promotion to doctor, other's profile — all refused) |
 | 4.4 | README / install instructions | 🟡 | Written; update after TTS + Docker |
 | 4.5 | Git repo → public GitHub repository | ✅ | https://github.com/mahesh-bemanapalli/swasthya-voice — first commit pushed 28 Nov; secret scan clean, `.env` not in repo |
-| 4.6 | Live link (Firebase Hosting / Cloud Run) | ⬜ | Optional |
+| 4.6 | Live link (Azure Container Apps) | 🔄 | Plan in `docs/GO_LIVE.md`. **Phase B done (29 Nov):** prompts built server-side only (abuse request refused), per-visitor limits behind a proxy + daily cap, optional access code, demo banner, honest "Hearing" chip, symptom reports always get the safe template, GitHub Actions image build, README "For judges". Tested in an Azure-like container. Next: OpenAI credit (A), Azure app (D) |
 | 4.7 | Demo video (≤ 3 min, YouTube) | ⬜ | Script in README |
 | 4.8 | Pitch deck PDF (problem, users, risks, launch) | ⬜ | |
 | 4.9 | Final submission check | ⬜ | |
@@ -88,7 +89,7 @@ Phase 4 Reliability/submit  ██████░░░░   60%  ◀ YOU ARE HE
 | Gemini API key (AI Studio) | Extraction, replies, ASR, voice check | ✅ in `.env` (free tier) |
 | Google Cloud TTS | Paid voice option | ⏸ Not needed (free setup chosen) |
 | Microsoft Edge | Free Telugu fallback voice | ✅ Telugu voice available |
-| OpenAI API key | Whisper ASR (spec's preferred) + benchmark | ⬜ |
+| OpenAI API key | Whisper ASR (spec's preferred) + benchmark | 🟡 Key in `.env`; **needs API credit** (ChatGPT plan ≠ API credit). `whisper-1` is deprecated but works, $0.006/min |
 | Docker Desktop | One-command startup, emulator | ✅ Installed (needed WSL: `wsl --install --no-distribution`) |
 | GitHub account / repo | Submission | ✅ mahesh-bemanapalli/swasthya-voice (public) |
 | Firebase project | Firebase AI Logic hybrid (optional) | ⬜ |
