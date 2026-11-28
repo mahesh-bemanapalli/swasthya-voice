@@ -6,16 +6,16 @@ _Last updated: 28 Nov 2026 · Plan: 4-day sprint (spec §18 priorities)_
 
 ## 📍 You are here
 
-> **Phase 4 — Reliability & submission.** Docker works, security rules hold, real-mic speech recognition works.
-> **Next:** create the GitHub repository (4.5), then demo video (4.7) and pitch deck (4.8).
+> **Phase 4 — Reliability & submission.** Docker works, security rules hold, real-mic speech recognition works, code is on GitHub.
+> **Next:** push the patient-selection fix, then pitch deck (4.8) and demo video (4.7).
 
-**Overall: Phases 1–3 done; Phase 4 about one-third done (Docker ✅; GitHub, demo video, deck remaining).**
+**Overall: Phases 1–3 done; Phase 4 about 60% done (Docker ✅, GitHub ✅, clean clone ✅; demo video, deck remaining).**
 
 ```
 Phase 1 Functional core     ██████████  100%
 Phase 2 Doctor flow         █████████▌   95%  (Whisper comparison optional)
 Phase 3 Patient + voice     ██████████  100%  (optional: Firebase AI Logic)
-Phase 4 Reliability/submit  ████░░░░░░   35%  ◀ YOU ARE HERE
+Phase 4 Reliability/submit  ██████░░░░   60%  ◀ YOU ARE HERE
 ```
 
 ---
@@ -70,10 +70,10 @@ Phase 4 Reliability/submit  ████░░░░░░   35%  ◀ YOU ARE HE
 | # | Item | Status | Notes |
 |---|---|---|---|
 | 4.1 | Docker + Docker Compose files | ✅ | `docker compose up --build` builds and starts app (8080) + emulator (8081/9099, UI 4000). Tested 28 Nov |
-| 4.2 | One-command startup from a clean clone | 🟡 | Works from this folder; a true fresh-clone test needs the GitHub repo (4.5) |
+| 4.2 | One-command startup from a clean clone | ✅ | Fresh `git clone` from GitHub + `docker compose up --build` with **no .env**: built and started in ~4 min, clear missing-config messages, full demo flow worked. Found & fixed a safety bug: Doctor mode pre-selected a random patient (record saved to the wrong patient) — now must choose explicitly |
 | 4.3 | Firestore emulator + security rules (patient isolation) | ✅ | Full flow saved/read via emulator. Rules attacked directly: **8/8 pass** (other patient's records, listing all, anonymous access, fake writes, self-promotion to doctor, other's profile — all refused) |
 | 4.4 | README / install instructions | 🟡 | Written; update after TTS + Docker |
-| 4.5 | Git repo → public GitHub repository | ⬜ | Folder is not a git repo yet |
+| 4.5 | Git repo → public GitHub repository | ✅ | https://github.com/mahesh-bemanapalli/swasthya-voice — first commit pushed 28 Nov; secret scan clean, `.env` not in repo |
 | 4.6 | Live link (Firebase Hosting / Cloud Run) | ⬜ | Optional |
 | 4.7 | Demo video (≤ 3 min, YouTube) | ⬜ | Script in README |
 | 4.8 | Pitch deck PDF (problem, users, risks, launch) | ⬜ | |
@@ -90,7 +90,7 @@ Phase 4 Reliability/submit  ████░░░░░░   35%  ◀ YOU ARE HE
 | Microsoft Edge | Free Telugu fallback voice | ✅ Telugu voice available |
 | OpenAI API key | Whisper ASR (spec's preferred) + benchmark | ⬜ |
 | Docker Desktop | One-command startup, emulator | ✅ Installed (needed WSL: `wsl --install --no-distribution`) |
-| GitHub account / repo | Submission | ⬜ |
+| GitHub account / repo | Submission | ✅ mahesh-bemanapalli/swasthya-voice (public) |
 | Firebase project | Firebase AI Logic hybrid (optional) | ⬜ |
 
 ## Decisions log

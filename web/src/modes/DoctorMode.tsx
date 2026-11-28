@@ -33,10 +33,9 @@ export function DoctorMode({ doctor, store, asrAvailable }: Props) {
   const reviewActivity = useRef<FinishFn | null>(null);
 
   useEffect(() => {
-    store.listPatients().then((p) => {
-      setPatients(p);
-      setPatientUid((cur) => cur || p[0]?.uid || "");
-    }, (e) => setError(`Could not load patients: ${e instanceof Error ? e.message : e}`));
+    // No patient is pre-selected: the doctor must choose explicitly, so a record can never
+    // silently land in the wrong patient's file (found in fresh-clone testing).
+    store.listPatients().then((p) => setPatients([...p].sort((a, b) => a.name.localeCompare(b.name))), (e) => setError(`Could not load patients: ${e instanceof Error ? e.message : e}`));
     store.consultationsByDoctor(doctor.uid).then(setHistory, () => {});
   }, [store, doctor.uid]);
 
@@ -124,7 +123,14 @@ export function DoctorMode({ doctor, store, asrAvailable }: Props) {
         actions={
           <label className="flex items-center gap-2 text-sm">
             <span className="text-stone-500">Patient</span>
-            <select className="rounded-lg border border-stone-300 px-2 py-1 text-sm" value={patientUid} onChange={(e) => setPatientUid(e.target.value)}>
+            <select
+              className={`rounded-lg border px-2 py-1 text-sm ${patientUid ? "border-stone-300" : "border-amber-400 bg-amber-50"}`}
+              value={patientUid}
+              onChange={(e) => setPatientUid(e.target.value)}
+            >
+              <option value="" disabled>
+                — Select patient —
+              </option>
               {patients.map((p) => (
                 <option key={p.uid} value={p.uid}>
                   {p.name}
@@ -213,8 +219,16 @@ export function DoctorMode({ doctor, store, asrAvailable }: Props) {
                   I have checked the highlighted / uncertain items
                 </label>
               )}
-              <Button onClick={approve} disabled={saving || (flagged && !reviewed)} className="ml-auto">
-                {saving ? <Spinner /> : null} Approve & save verified record
+              {!patientUid && <span className="text-sm text-amber-800">Select the patient at the top before saving.</span>}
+              <Button onClick={approve} disabled={saving || !patientUid || (flagged && !reviewed)} className="ml-auto">
+                {saving ? <Spinner /> : null}{" "}
+                {patientUid ? (
+                  <span>
+                    Approve & save for <span className="te">{patients.find((p) => p.uid === patientUid)?.name}</span>
+                  </span>
+                ) : (
+                  "Approve & save verified record"
+                )}
               </Button>
             </div>
           )}
