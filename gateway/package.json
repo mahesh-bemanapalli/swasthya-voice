@@ -1,0 +1,26 @@
+{
+  "name": "swasthya-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Server-side gateway for Swasthya Voice: keeps provider API keys off the browser and proxies speech recognition, TTS and Gemini calls.",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

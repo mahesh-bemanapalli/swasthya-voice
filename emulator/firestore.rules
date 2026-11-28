@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Swasthya Voice — prototype security rules.
+// - Only the allow-listed doctor account may create or verify consultations.
+// - A patient can read ONLY their own consultations, and only after the doctor verified them.
+// - Conversation-preference profiles are private to their owner.
+// For production, replace the email allow-list with Firebase Auth custom claims.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isDoctor() {
+      return signedIn() && request.auth.token.email in ['doctor@swasthya.demo'];
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isDoctor());
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == (isDoctor() ? 'doctor' : 'patient');
+      allow delete: if false;
+    }
+
+    match /consultations/{id} {
+      allow read: if isDoctor()
+        || (signedIn() && resource.data.patientUid == request.auth.uid && resource.data.status == 'verified');
+      allow create, update: if isDoctor() && request.resource.data.doctorUid == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /profiles/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}

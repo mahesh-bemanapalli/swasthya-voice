@@ -1,0 +1,18 @@
+{
+  "note": "Reference set for spec §15. Record each sentence as eval/audio/<id>.wav (any speaker, ideally elderly Telangana speakers) to benchmark ASR providers. 'expect' lists concepts the on-device extractor must find; 'negated' lists concepts that must be marked absent.",
+  "sentences": [
+    { "id": "s01", "speaker": "doctor", "text": "Patient ki diabetes undi. Metformin 500 mg morning and night food tarvata teesukovali. Three days nunchi fever undi.",
+      "expect": ["diabetes", "metformin", "fever"], "negated": [], "medications": [{ "concept": "metformin", "strength": "500 mg" }], "durations": { "fever": "3 days" } },
+    { "id": "s02", "speaker": "patient", "text": "నాకు ఒళ్ళు సక్కగా లేదు.", "expect": ["body_aches"], "negated": [] },
+    { "id": "s03", "speaker": "patient", "text": "షుగర్ ఎక్కువైంది, తల తిరుగుతోంది.", "expect": ["blood_glucose_elevated", "dizziness"], "negated": [] },
+    { "id": "s04", "speaker": "patient", "text": "నాకు జ్వరం లేదు, కానీ నీరసం వస్తుంది.", "expect": ["fever", "weakness_fatigue"], "negated": ["fever"] },
+    { "id": "s05", "speaker": "patient", "text": "ఊపిరి ఆడటం లేదు, ఛాతీ నొప్పి కూడా ఉంది.", "expect": ["breathing_difficulty", "chest_pain"], "negated": [] },
+    { "id": "s06", "speaker": "patient", "text": "ఏంది బాబు, ఈ మందులు చాలా ఉన్నయ్. ఏది ఎప్పుడు వేసుకోవాల్నో అర్థం కావట్లే.", "expect": [], "negated": [] },
+    { "id": "s07", "speaker": "doctor", "text": "బీపీ ఎక్కువ ఉంది, 160/100. అమ్లోడిపిన్ 5 mg రోజుకు ఒకసారి పొద్దున.", "expect": ["blood_pressure_elevated", "amlodipine"], "negated": [], "medications": [{ "concept": "amlodipine", "strength": "5 mg" }] },
+    { "id": "s08", "speaker": "patient", "text": "రెండు రోజుల నుంచి దగ్గు, జలుబు. జ్వరం ledu.", "expect": ["cough", "common_cold", "fever"], "negated": ["fever"], "durations": { "cough": "2 days" } },
+    { "id": "s09", "speaker": "patient", "text": "బీపీ తగ్గిపోయింది అనిపిస్తుంది, కళ్ళు తిరుగుతున్నాయి.", "expect": ["blood_pressure_low", "dizziness"], "negated": [] },
+    { "id": "s10", "speaker": "patient", "text": "నిద్ర పట్టడం లేదు, ఆకలి లేదు, కాళ్ళు తిమ్మిర్లు వస్తున్నాయి.", "expect": ["sleep_difficulty", "poor_appetite", "numbness_tingling"], "negated": [] },
+    { "id": "s11", "speaker": "doctor", "text": "Dolo 650 avasaram aite matrame. Pantoprazole 40 mg tinaka mundu, 5 days.", "expect": ["paracetamol", "pantoprazole"], "negated": [], "medications": [{ "concept": "paracetamol", "strength": "650" }, { "concept": "pantoprazole", "strength": "40 mg" }] },
+    { "id": "s12", "speaker": "patient", "text": "no chest pain, but kadupu noppi undi since one week.", "expect": ["chest_pain", "abdominal_pain"], "negated": ["chest_pain"], "durations": { "abdominal_pain": "1 week" } }
+  ]
+}

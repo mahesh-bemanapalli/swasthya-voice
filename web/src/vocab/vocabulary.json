@@ -1,0 +1,1979 @@
+{
+  "version": "0.1.0",
+  "note": "Starter vocabulary for the hackathon prototype. Entries are team drafts (verification_status=draft-unverified) and must be reviewed by a clinician and native Telangana speakers before clinical use. These map expressions to concepts; they are NOT diagnoses.",
+  "source": "Swasthya Voice team draft, Nov 2026",
+  "concepts": [
+    {
+      "id": "SYM-001",
+      "concept": "fever",
+      "standard_term": "Fever",
+      "category": "symptom",
+      "te_simple": "జ్వరం",
+      "english": [
+        "fever",
+        "pyrexia",
+        "temperature"
+      ],
+      "telugu": [
+        "జ్వరం",
+        "జ్వరము",
+        "ఫీవర్"
+      ],
+      "telangana": [
+        "ఒళ్ళు వేడిగా ఉంది",
+        "ఒళ్లు కాలుతోంది",
+        "ఒళ్ళు కాలుతుంది",
+        "జొరం"
+      ],
+      "roman": [
+        "jwaram",
+        "jvaram",
+        "jwaram",
+        "joram",
+        "fever undi"
+      ],
+      "related": [
+        "SYM-002",
+        "SYM-003"
+      ]
+    },
+    {
+      "id": "SYM-002",
+      "concept": "headache",
+      "standard_term": "Headache",
+      "category": "symptom",
+      "te_simple": "తలనొప్పి",
+      "english": [
+        "headache",
+        "head ache",
+        "head pain"
+      ],
+      "telugu": [
+        "తలనొప్పి",
+        "తల నొప్పి",
+        "తలనొప్పిగా"
+      ],
+      "telangana": [
+        "తల బద్దలైతాంది",
+        "తల పట్టేసింది"
+      ],
+      "roman": [
+        "tala noppi",
+        "talanoppi",
+        "thala noppi"
+      ],
+      "related": [
+        "SYM-001"
+      ]
+    },
+    {
+      "id": "SYM-003",
+      "concept": "body_aches",
+      "standard_term": "Body aches",
+      "category": "symptom",
+      "te_simple": "ఒళ్ళు నొప్పులు",
+      "english": [
+        "body pains",
+        "body pain",
+        "body ache",
+        "body aches",
+        "myalgia"
+      ],
+      "telugu": [
+        "ఒళ్ళు నొప్పులు",
+        "ఒంటి నొప్పులు",
+        "శరీర నొప్పులు"
+      ],
+      "telangana": [
+        "ఒళ్ళు నలిగినట్టు ఉంది",
+        "ఒళ్ళు సక్కగా లేదు",
+        "ఒళ్లు సక్కగా లేదు",
+        "ఒళ్లు నొప్పులు"
+      ],
+      "roman": [
+        "ollu noppulu",
+        "ollu sakkaga ledu",
+        "body noppulu"
+      ],
+      "related": [
+        "SYM-001",
+        "SYM-004"
+      ]
+    },
+    {
+      "id": "SYM-004",
+      "concept": "weakness_fatigue",
+      "standard_term": "Weakness / fatigue",
+      "category": "symptom",
+      "te_simple": "నీరసం",
+      "english": [
+        "weakness",
+        "fatigue",
+        "tiredness",
+        "tired"
+      ],
+      "telugu": [
+        "నీరసం",
+        "నీరసంగా",
+        "అలసట",
+        "బలహీనత"
+      ],
+      "telangana": [
+        "నీరసం వస్తుంది",
+        "నీరసం వస్తోంది",
+        "ఒంట్లో సత్తువ లేదు",
+        "సత్తువ లేదు",
+        "జీవం లేనట్టు ఉంది"
+      ],
+      "roman": [
+        "neerasam",
+        "nirasam",
+        "neerasanga",
+        "sattuva ledu"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-005",
+      "concept": "dizziness",
+      "standard_term": "Dizziness",
+      "category": "symptom",
+      "te_simple": "తల తిరగడం",
+      "english": [
+        "dizziness",
+        "dizzy",
+        "giddiness",
+        "giddy",
+        "vertigo"
+      ],
+      "telugu": [
+        "తల తిరుగుతోంది",
+        "తల తిరుగుతుంది",
+        "కళ్ళు తిరుగుతున్నాయి",
+        "తలతిరగడం"
+      ],
+      "telangana": [
+        "తల తిరుగుతాంది",
+        "కండ్లు తిరుగుతున్నయ్",
+        "కళ్ళు తిరుగుతున్నయ్"
+      ],
+      "roman": [
+        "tala tirugutundi",
+        "thala thirugutundi",
+        "kallu tirugutunnayi"
+      ],
+      "related": [
+        "MEAS-004"
+      ]
+    },
+    {
+      "id": "SYM-006",
+      "concept": "breathing_difficulty",
+      "standard_term": "Breathing difficulty",
+      "category": "symptom",
+      "te_simple": "ఊపిరి ఆడకపోవడం",
+      "red_flag": true,
+      "english": [
+        "breathlessness",
+        "shortness of breath",
+        "breathing difficulty",
+        "difficulty breathing",
+        "can't breathe",
+        "dyspnea"
+      ],
+      "telugu": [
+        "ఊపిరి ఆడటం లేదు",
+        "ఆయాసం",
+        "శ్వాస ఆడటం లేదు",
+        "ఊపిరి ఆడకపోవడం"
+      ],
+      "telangana": [
+        "ఊపిరి ఆడట్లేదు",
+        "దమ్ము వస్తాంది",
+        "ఆయాసం వస్తాంది",
+        "ఊపిరి సల్పుతలేదు"
+      ],
+      "roman": [
+        "aayasam",
+        "ayasam",
+        "oopiri adatledu",
+        "upiri adatam ledu",
+        "dammu"
+      ],
+      "related": [
+        "SYM-007"
+      ]
+    },
+    {
+      "id": "SYM-007",
+      "concept": "chest_pain",
+      "standard_term": "Chest pain",
+      "category": "symptom",
+      "te_simple": "ఛాతీ నొప్పి",
+      "red_flag": true,
+      "english": [
+        "chest pain",
+        "chest discomfort",
+        "chest tightness"
+      ],
+      "telugu": [
+        "ఛాతీ నొప్పి",
+        "ఛాతి నొప్పి",
+        "గుండె నొప్పి",
+        "ఛాతిలో నొప్పి",
+        "ఛాతీలో నొప్పి",
+        "ఛాతీ నొప్పిగా"
+      ],
+      "telangana": [
+        "గుండెల్లో నొప్పి",
+        "గుండె పట్టేసినట్టు",
+        "రొమ్ము నొప్పి"
+      ],
+      "roman": [
+        "chaati noppi",
+        "chathi noppi",
+        "gunde noppi",
+        "gundello noppi"
+      ],
+      "related": [
+        "SYM-006",
+        "SYM-024"
+      ]
+    },
+    {
+      "id": "SYM-008",
+      "concept": "cough",
+      "standard_term": "Cough",
+      "category": "symptom",
+      "te_simple": "దగ్గు",
+      "english": [
+        "cough",
+        "coughing"
+      ],
+      "telugu": [
+        "దగ్గు",
+        "దగ్గుతున్నాను"
+      ],
+      "telangana": [
+        "దగ్గు వస్తాంది",
+        "ఖాంసీ"
+      ],
+      "roman": [
+        "daggu",
+        "dhaggu"
+      ],
+      "related": [
+        "SYM-009"
+      ]
+    },
+    {
+      "id": "SYM-009",
+      "concept": "common_cold",
+      "standard_term": "Cold / runny nose",
+      "category": "symptom",
+      "te_simple": "జలుబు",
+      "english": [
+        "cold",
+        "runny nose",
+        "running nose",
+        "sneezing"
+      ],
+      "telugu": [
+        "జలుబు",
+        "ముక్కు కారుతోంది",
+        "తుమ్ములు"
+      ],
+      "telangana": [
+        "జలుబు అయ్యింది",
+        "ముక్కు కారుతాంది",
+        "పడిశం"
+      ],
+      "roman": [
+        "jalubu",
+        "padisam"
+      ],
+      "related": [
+        "SYM-008"
+      ]
+    },
+    {
+      "id": "SYM-010",
+      "concept": "sore_throat",
+      "standard_term": "Sore throat",
+      "category": "symptom",
+      "te_simple": "గొంతు నొప్పి",
+      "english": [
+        "sore throat",
+        "throat pain"
+      ],
+      "telugu": [
+        "గొంతు నొప్పి",
+        "గొంతు నొప్పిగా",
+        "గొంతులో గరగర"
+      ],
+      "telangana": [
+        "గొంతు గరగరమంటాంది"
+      ],
+      "roman": [
+        "gontu noppi",
+        "gonthu noppi"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-011",
+      "concept": "vomiting",
+      "standard_term": "Vomiting",
+      "category": "symptom",
+      "te_simple": "వాంతులు",
+      "english": [
+        "vomiting",
+        "vomit",
+        "vomits",
+        "emesis"
+      ],
+      "telugu": [
+        "వాంతులు",
+        "వాంతి",
+        "వాంతు"
+      ],
+      "telangana": [
+        "కక్కుతున్నా",
+        "వాంతులైతున్నయ్",
+        "బోకరింపు"
+      ],
+      "roman": [
+        "vanthulu",
+        "vantulu",
+        "vanthi",
+        "vanti"
+      ],
+      "related": [
+        "SYM-012"
+      ]
+    },
+    {
+      "id": "SYM-012",
+      "concept": "nausea",
+      "standard_term": "Nausea",
+      "category": "symptom",
+      "te_simple": "వికారం",
+      "english": [
+        "nausea",
+        "nauseous",
+        "queasy"
+      ],
+      "telugu": [
+        "వికారం",
+        "వికారంగా",
+        "కడుపులో తిప్పుతోంది"
+      ],
+      "telangana": [
+        "కడుపుల తిప్పుతాంది",
+        "వాంతి వచ్చేటట్టు ఉంది"
+      ],
+      "roman": [
+        "vikaram",
+        "kadupulo tipputundi"
+      ],
+      "related": [
+        "SYM-011"
+      ]
+    },
+    {
+      "id": "SYM-013",
+      "concept": "diarrhoea",
+      "standard_term": "Diarrhoea / loose stools",
+      "category": "symptom",
+      "te_simple": "విరేచనాలు",
+      "english": [
+        "diarrhea",
+        "diarrhoea",
+        "loose motions",
+        "loose stools",
+        "motions"
+      ],
+      "telugu": [
+        "విరేచనాలు",
+        "విరోచనాలు",
+        "నీళ్ల విరేచనాలు"
+      ],
+      "telangana": [
+        "లూజ్ మోషన్స్",
+        "బయటికి ఎక్కువ పోతున్నా"
+      ],
+      "roman": [
+        "virechanalu",
+        "virochanalu",
+        "loose motions"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-014",
+      "concept": "abdominal_pain",
+      "standard_term": "Abdominal pain",
+      "category": "symptom",
+      "te_simple": "కడుపు నొప్పి",
+      "english": [
+        "stomach pain",
+        "abdominal pain",
+        "stomach ache",
+        "tummy pain"
+      ],
+      "telugu": [
+        "కడుపు నొప్పి",
+        "కడుపులో నొప్పి",
+        "పొట్ట నొప్పి"
+      ],
+      "telangana": [
+        "కడుపుల నొప్పి",
+        "పొట్టల నొప్పి"
+      ],
+      "roman": [
+        "kadupu noppi",
+        "potta noppi"
+      ],
+      "related": [
+        "SYM-015"
+      ]
+    },
+    {
+      "id": "SYM-015",
+      "concept": "acidity_heartburn",
+      "standard_term": "Acidity / heartburn",
+      "category": "symptom",
+      "te_simple": "గ్యాస్, మంట",
+      "english": [
+        "acidity",
+        "heartburn",
+        "gas trouble",
+        "gastric",
+        "indigestion"
+      ],
+      "telugu": [
+        "గ్యాస్",
+        "ఛాతిలో మంట",
+        "కడుపులో మంట",
+        "అజీర్ణం",
+        "పుల్లటి త్రేన్పులు"
+      ],
+      "telangana": [
+        "గ్యాస్ ట్రబుల్",
+        "ఎసిడిటీ",
+        "కడుపుల మంట"
+      ],
+      "roman": [
+        "gas",
+        "acidity",
+        "kadupulo manta"
+      ],
+      "related": [
+        "SYM-014"
+      ]
+    },
+    {
+      "id": "SYM-016",
+      "concept": "constipation",
+      "standard_term": "Constipation",
+      "category": "symptom",
+      "te_simple": "మలబద్ధకం",
+      "english": [
+        "constipation",
+        "constipated"
+      ],
+      "telugu": [
+        "మలబద్ధకం",
+        "మోషన్ అవ్వట్లేదు"
+      ],
+      "telangana": [
+        "బయటికి పోతలేదు",
+        "మోషన్ అయితలేదు"
+      ],
+      "roman": [
+        "malabaddhakam",
+        "motion avvatledu"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-017",
+      "concept": "back_pain",
+      "standard_term": "Back pain",
+      "category": "symptom",
+      "te_simple": "నడుము నొప్పి",
+      "english": [
+        "back pain",
+        "backache",
+        "lower back pain"
+      ],
+      "telugu": [
+        "నడుము నొప్పి",
+        "వీపు నొప్పి",
+        "వెన్ను నొప్పి"
+      ],
+      "telangana": [
+        "నడుం నొప్పి",
+        "నడుము గుంజుతాంది"
+      ],
+      "roman": [
+        "nadumu noppi",
+        "nadum noppi",
+        "veepu noppi"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-018",
+      "concept": "joint_pain",
+      "standard_term": "Joint pain",
+      "category": "symptom",
+      "te_simple": "కీళ్ల నొప్పులు",
+      "english": [
+        "joint pain",
+        "joint pains",
+        "knee pain",
+        "arthralgia"
+      ],
+      "telugu": [
+        "కీళ్ల నొప్పులు",
+        "మోకాళ్ల నొప్పులు",
+        "మోకాలి నొప్పి"
+      ],
+      "telangana": [
+        "మోకాళ్లు గుంజుతున్నయ్",
+        "కీళ్లు పట్టేసినయ్"
+      ],
+      "roman": [
+        "keella noppulu",
+        "mokallu noppi",
+        "mokalla noppulu"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-019",
+      "concept": "leg_swelling",
+      "standard_term": "Leg / ankle swelling",
+      "category": "symptom",
+      "te_simple": "కాళ్ళ వాపు",
+      "english": [
+        "leg swelling",
+        "swelling in legs",
+        "ankle swelling",
+        "pedal edema",
+        "swollen feet"
+      ],
+      "telugu": [
+        "కాళ్ళ వాపు",
+        "కాళ్ల వాపు",
+        "కాళ్ళు వాచాయి",
+        "పాదాలు వాచాయి"
+      ],
+      "telangana": [
+        "కాళ్లు ఉబ్బినయ్",
+        "కాళ్ళు ఉబ్బినయ్"
+      ],
+      "roman": [
+        "kaallu vaapu",
+        "kallu vachayi",
+        "kallu ubbinay"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-020",
+      "concept": "sleep_difficulty",
+      "standard_term": "Difficulty sleeping",
+      "category": "symptom",
+      "te_simple": "నిద్ర పట్టకపోవడం",
+      "english": [
+        "insomnia",
+        "can't sleep",
+        "not sleeping",
+        "sleeplessness"
+      ],
+      "telugu": [
+        "నిద్ర పట్టడం లేదు",
+        "నిద్ర రావడం లేదు",
+        "నిద్రలేమి"
+      ],
+      "telangana": [
+        "నిద్ర పడ్తలేదు",
+        "నిద్ర పట్టట్లేదు",
+        "నిద్ర వస్తలేదు"
+      ],
+      "roman": [
+        "nidra pattatledu",
+        "nidra ravatledu",
+        "nidra padtaledu"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-021",
+      "concept": "poor_appetite",
+      "standard_term": "Reduced appetite",
+      "category": "symptom",
+      "te_simple": "ఆకలి లేకపోవడం",
+      "english": [
+        "loss of appetite",
+        "no appetite",
+        "not hungry",
+        "poor appetite"
+      ],
+      "telugu": [
+        "ఆకలి లేదు",
+        "ఆకలి వేయట్లేదు",
+        "ఆకలి వేయడం లేదు",
+        "ఆకలి తగ్గింది"
+      ],
+      "telangana": [
+        "ఆకలైతలేదు",
+        "తినబుద్ధి అయితలేదు",
+        "ఏం తినబుద్ధి కాట్లే"
+      ],
+      "roman": [
+        "akali ledu",
+        "aakali veyatledu",
+        "akali avvatledu"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-022",
+      "concept": "frequent_urination",
+      "standard_term": "Frequent urination",
+      "category": "symptom",
+      "te_simple": "మాటిమాటికి మూత్రం",
+      "english": [
+        "frequent urination",
+        "polyuria",
+        "urinating often"
+      ],
+      "telugu": [
+        "మూత్రం ఎక్కువగా వస్తోంది",
+        "మాటిమాటికి మూత్రం",
+        "మూత్రం ఎక్కువ సార్లు"
+      ],
+      "telangana": [
+        "మాటిమాటికి ఒంటేలుకు పోతున్నా",
+        "ఉచ్చ ఎక్కువ వస్తాంది"
+      ],
+      "roman": [
+        "matimatiki urine",
+        "urine ekkuva",
+        "mutram ekkuva"
+      ],
+      "related": [
+        "COND-001"
+      ]
+    },
+    {
+      "id": "SYM-023",
+      "concept": "burning_urination",
+      "standard_term": "Burning on urination",
+      "category": "symptom",
+      "te_simple": "మూత్రంలో మంట",
+      "english": [
+        "burning urination",
+        "burning while passing urine",
+        "dysuria"
+      ],
+      "telugu": [
+        "మూత్రంలో మంట",
+        "మూత్రం పోసేటప్పుడు మంట"
+      ],
+      "telangana": [
+        "ఉచ్చల మంట",
+        "ఒంటేలుకు పోతే మంట"
+      ],
+      "roman": [
+        "urine lo manta",
+        "mutram lo manta"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-024",
+      "concept": "palpitations",
+      "standard_term": "Palpitations",
+      "category": "symptom",
+      "te_simple": "గుండె దడ",
+      "english": [
+        "palpitations",
+        "heart racing",
+        "fast heartbeat"
+      ],
+      "telugu": [
+        "గుండె దడ",
+        "గుండె దడగా",
+        "గుండె వేగంగా కొట్టుకుంటోంది"
+      ],
+      "telangana": [
+        "గుండె దడదడ కొట్టుకుంటాంది"
+      ],
+      "roman": [
+        "gunde dada",
+        "gunde dadaga"
+      ],
+      "related": [
+        "SYM-007"
+      ]
+    },
+    {
+      "id": "SYM-025",
+      "concept": "loss_of_consciousness",
+      "standard_term": "Fainting / loss of consciousness",
+      "category": "symptom",
+      "te_simple": "స్పృహ తప్పడం",
+      "red_flag": true,
+      "english": [
+        "fainted",
+        "fainting",
+        "unconscious",
+        "passed out",
+        "collapsed",
+        "syncope"
+      ],
+      "telugu": [
+        "స్పృహ తప్పింది",
+        "స్పృహ తప్పాడు",
+        "స్పృహ తప్పారు",
+        "కళ్ళు తిరిగి పడిపోయారు"
+      ],
+      "telangana": [
+        "సొమ్మసిల్లి పడిపోయిండు",
+        "సొమ్మసిల్లింది",
+        "సోయి తప్పింది",
+        "సోయి లేదు"
+      ],
+      "roman": [
+        "spruha tappindi",
+        "sommasilli",
+        "soyi tappindi"
+      ],
+      "related": [
+        "SYM-005"
+      ]
+    },
+    {
+      "id": "SYM-026",
+      "concept": "bleeding",
+      "standard_term": "Bleeding",
+      "category": "symptom",
+      "te_simple": "రక్తం పడటం",
+      "red_flag": true,
+      "english": [
+        "bleeding",
+        "blood in vomit",
+        "blood in stool",
+        "vomiting blood"
+      ],
+      "telugu": [
+        "రక్తం పడుతోంది",
+        "రక్తస్రావం",
+        "రక్తపు వాంతి"
+      ],
+      "telangana": [
+        "నెత్తురు పడ్తాంది",
+        "నెత్తురు వస్తాంది"
+      ],
+      "roman": [
+        "raktham padutondi",
+        "netturu"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-027",
+      "concept": "numbness_tingling",
+      "standard_term": "Numbness / tingling",
+      "category": "symptom",
+      "te_simple": "తిమ్మిర్లు",
+      "english": [
+        "numbness",
+        "tingling",
+        "pins and needles"
+      ],
+      "telugu": [
+        "తిమ్మిర్లు",
+        "తిమ్మిరి",
+        "కాళ్ళు తిమ్మిర్లు"
+      ],
+      "telangana": [
+        "కాళ్లు జివ్వుమంటున్నయ్",
+        "తిమ్మిరెక్కుతాంది"
+      ],
+      "roman": [
+        "timmirlu",
+        "thimmiri",
+        "timmiri"
+      ],
+      "related": [
+        "COND-001"
+      ]
+    },
+    {
+      "id": "SYM-028",
+      "concept": "blurred_vision",
+      "standard_term": "Blurred vision",
+      "category": "symptom",
+      "te_simple": "కళ్ళు మసకగా కనిపించడం",
+      "english": [
+        "blurred vision",
+        "blurry vision",
+        "vision problem"
+      ],
+      "telugu": [
+        "కళ్ళు మసకగా కనిపిస్తున్నాయి",
+        "చూపు మసకగా",
+        "చూపు తగ్గింది"
+      ],
+      "telangana": [
+        "కండ్లు మసకబారినయ్",
+        "సరిగ్గ కనిపిస్తలేదు"
+      ],
+      "roman": [
+        "kallu masakaga",
+        "choopu masaka"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-029",
+      "concept": "one_sided_weakness",
+      "standard_term": "Sudden one-sided weakness / slurred speech",
+      "category": "symptom",
+      "te_simple": "ఒక వైపు బలహీనత",
+      "red_flag": true,
+      "english": [
+        "one side weakness",
+        "face drooping",
+        "slurred speech",
+        "paralysis",
+        "stroke"
+      ],
+      "telugu": [
+        "ఒక వైపు చేయి కాలు పడిపోయింది",
+        "మూతి వంకర",
+        "మాట ముద్దగా వస్తోంది",
+        "పక్షవాతం"
+      ],
+      "telangana": [
+        "ఒక పక్క పడిపోయింది",
+        "మాట తడబడుతాంది"
+      ],
+      "roman": [
+        "pakshavatam",
+        "mooti vankara"
+      ],
+      "related": []
+    },
+    {
+      "id": "SYM-030",
+      "concept": "itching_rash",
+      "standard_term": "Itching / rash",
+      "category": "symptom",
+      "te_simple": "దురద, దద్దుర్లు",
+      "english": [
+        "itching",
+        "rash",
+        "skin rash",
+        "hives"
+      ],
+      "telugu": [
+        "దురద",
+        "దద్దుర్లు",
+        "చర్మంపై మచ్చలు"
+      ],
+      "telangana": [
+        "దురద పెడ్తాంది",
+        "దద్దుర్లు లేసినయ్"
+      ],
+      "roman": [
+        "durada",
+        "daddurlu"
+      ],
+      "related": [
+        "ALG-001"
+      ]
+    },
+    {
+      "id": "MEAS-001",
+      "concept": "blood_glucose_elevated",
+      "standard_term": "Elevated blood glucose",
+      "category": "measurement",
+      "te_simple": "షుగర్ ఎక్కువగా ఉండటం",
+      "english": [
+        "sugar high",
+        "high sugar",
+        "high blood sugar",
+        "hyperglycemia",
+        "sugar is high",
+        "elevated glucose"
+      ],
+      "telugu": [
+        "షుగర్ పెరిగింది",
+        "చక్కెర ఎక్కువైంది",
+        "గ్లూకోజ్ ఎక్కువగా ఉంది",
+        "షుగర్ ఎక్కువగా ఉంది",
+        "షుగర్ ఎక్కువైంది"
+      ],
+      "telangana": [
+        "షుగర్ ఎక్కువైంది",
+        "షుగర్ పెరిగింది",
+        "షుగర్ ఎక్కింది",
+        "షుగర్ జాస్తి ఉంది",
+        "sugar ఎక్కువైంది",
+        "sugar ఎక్కువగా ఉంది",
+        "sugar పెరిగింది",
+        "sugar ఎక్కువ ఉంది"
+      ],
+      "roman": [
+        "sugar perigindi",
+        "sugar ekkuvaindi",
+        "sugar ekkuva undi",
+        "sugar ekkindi"
+      ],
+      "related": [
+        "COND-001"
+      ]
+    },
+    {
+      "id": "MEAS-002",
+      "concept": "blood_glucose_low",
+      "standard_term": "Low blood glucose",
+      "category": "measurement",
+      "te_simple": "షుగర్ తగ్గిపోవడం",
+      "red_flag": true,
+      "english": [
+        "sugar low",
+        "low sugar",
+        "hypoglycemia",
+        "sugar dropped"
+      ],
+      "telugu": [
+        "షుగర్ తగ్గింది",
+        "షుగర్ తగ్గిపోయింది",
+        "షుగర్ పడిపోయింది"
+      ],
+      "telangana": [
+        "షుగర్ డౌన్ అయింది",
+        "షుగర్ తగ్గిపోయింది",
+        "sugar తగ్గింది",
+        "sugar తగ్గిపోయింది",
+        "sugar పడిపోయింది"
+      ],
+      "roman": [
+        "sugar taggindi",
+        "sugar padipoyindi",
+        "sugar down"
+      ],
+      "related": [
+        "COND-001"
+      ]
+    },
+    {
+      "id": "MEAS-003",
+      "concept": "blood_pressure_elevated",
+      "standard_term": "Elevated blood pressure",
+      "category": "measurement",
+      "te_simple": "బీపీ ఎక్కువగా ఉండటం",
+      "english": [
+        "bp high",
+        "high bp",
+        "high blood pressure",
+        "bp is high",
+        "bp elevated"
+      ],
+      "telugu": [
+        "బీపీ ఎక్కువ ఉంది",
+        "బీపీ పెరిగింది",
+        "రక్తపోటు ఎక్కువగా ఉంది",
+        "బీపీ ఎక్కువగా ఉంది"
+      ],
+      "telangana": [
+        "బీపీ జాస్తి ఉంది",
+        "బీపీ ఎక్కింది",
+        "bp ఎక్కువ ఉంది",
+        "bp ఎక్కువగా ఉంది",
+        "bp పెరిగింది",
+        "bp ఎక్కింది",
+        "bp high ఉంది"
+      ],
+      "roman": [
+        "bp ekkuva undi",
+        "bp perigindi",
+        "bp ekkuva",
+        "bp ekkindi"
+      ],
+      "related": [
+        "COND-002"
+      ]
+    },
+    {
+      "id": "MEAS-004",
+      "concept": "blood_pressure_low",
+      "standard_term": "Reduced blood pressure",
+      "category": "measurement",
+      "te_simple": "బీపీ తగ్గడం",
+      "english": [
+        "bp low",
+        "low bp",
+        "low blood pressure",
+        "hypotension"
+      ],
+      "telugu": [
+        "బీపీ తగ్గిపోయింది",
+        "బీపీ తగ్గింది",
+        "రక్తపోటు తగ్గింది"
+      ],
+      "telangana": [
+        "బీపీ డౌన్ అయింది",
+        "bp తగ్గింది",
+        "bp తగ్గిపోయింది",
+        "bp low ఉంది"
+      ],
+      "roman": [
+        "bp taggindi",
+        "bp taggipoyindi",
+        "bp down"
+      ],
+      "related": [
+        "SYM-005"
+      ]
+    },
+    {
+      "id": "MEAS-005",
+      "concept": "body_temperature",
+      "standard_term": "Body temperature reading",
+      "category": "measurement",
+      "te_simple": "జ్వరం కొలత",
+      "english": [
+        "temperature reading",
+        "thermometer",
+        "degrees",
+        "temperature was"
+      ],
+      "telugu": [
+        "డిగ్రీలు",
+        "జ్వరం కొలిచాం",
+        "థర్మామీటర్"
+      ],
+      "telangana": [],
+      "roman": [
+        "degrees"
+      ],
+      "related": [
+        "SYM-001"
+      ]
+    },
+    {
+      "id": "COND-001",
+      "concept": "diabetes",
+      "standard_term": "Diabetes mellitus",
+      "category": "condition",
+      "te_simple": "షుగర్ వ్యాధి",
+      "english": [
+        "diabetes",
+        "diabetic",
+        "sugar patient"
+      ],
+      "telugu": [
+        "మధుమేహం",
+        "షుగర్ వ్యాధి",
+        "షుగర్ ఉంది",
+        "చక్కెర వ్యాధి"
+      ],
+      "telangana": [
+        "షుగర్ రోగం",
+        "షుగర్ బీమారి",
+        "sugar ఉంది",
+        "diabetes ఉంది"
+      ],
+      "roman": [
+        "sugar undi",
+        "diabetes undi",
+        "sugar vyadhi"
+      ],
+      "related": [
+        "MEAS-001",
+        "MEAS-002"
+      ]
+    },
+    {
+      "id": "COND-002",
+      "concept": "hypertension",
+      "standard_term": "Hypertension",
+      "category": "condition",
+      "te_simple": "బీపీ",
+      "english": [
+        "hypertension",
+        "hypertensive",
+        "bp patient"
+      ],
+      "telugu": [
+        "రక్తపోటు",
+        "బీపీ ఉంది",
+        "అధిక రక్తపోటు"
+      ],
+      "telangana": [
+        "బీపీ రోగం",
+        "బీపీ బీమారి",
+        "bp ఉంది"
+      ],
+      "roman": [
+        "bp undi",
+        "bp patient"
+      ],
+      "related": [
+        "MEAS-003"
+      ]
+    },
+    {
+      "id": "COND-003",
+      "concept": "thyroid_disorder",
+      "standard_term": "Thyroid disorder",
+      "category": "condition",
+      "te_simple": "థైరాయిడ్",
+      "english": [
+        "thyroid",
+        "hypothyroidism",
+        "hyperthyroidism"
+      ],
+      "telugu": [
+        "థైరాయిడ్"
+      ],
+      "telangana": [],
+      "roman": [
+        "thyroid undi"
+      ],
+      "related": []
+    },
+    {
+      "id": "COND-004",
+      "concept": "asthma",
+      "standard_term": "Asthma",
+      "category": "condition",
+      "te_simple": "ఉబ్బసం",
+      "english": [
+        "asthma",
+        "wheezing"
+      ],
+      "telugu": [
+        "ఉబ్బసం",
+        "ఆస్తమా"
+      ],
+      "telangana": [
+        "దమ్ము రోగం"
+      ],
+      "roman": [
+        "ubbasam",
+        "asthma undi"
+      ],
+      "related": [
+        "SYM-006"
+      ]
+    },
+    {
+      "id": "COND-005",
+      "concept": "heart_disease",
+      "standard_term": "Heart disease (reported)",
+      "category": "condition",
+      "te_simple": "గుండె జబ్బు",
+      "english": [
+        "heart disease",
+        "heart problem",
+        "cardiac",
+        "heart attack"
+      ],
+      "telugu": [
+        "గుండె జబ్బు",
+        "గుండె సమస్య",
+        "హార్ట్ ప్రాబ్లం"
+      ],
+      "telangana": [
+        "గుండె బీమారి"
+      ],
+      "roman": [
+        "gunde jabbu",
+        "heart problem undi"
+      ],
+      "related": [
+        "SYM-007"
+      ]
+    },
+    {
+      "id": "COND-006",
+      "concept": "kidney_disease",
+      "standard_term": "Kidney disease (reported)",
+      "category": "condition",
+      "te_simple": "కిడ్నీ సమస్య",
+      "english": [
+        "kidney disease",
+        "kidney problem",
+        "ckd"
+      ],
+      "telugu": [
+        "కిడ్నీ సమస్య",
+        "మూత్రపిండాల వ్యాధి"
+      ],
+      "telangana": [
+        "కిడ్నీ ప్రాబ్లం"
+      ],
+      "roman": [
+        "kidney problem"
+      ],
+      "related": []
+    },
+    {
+      "id": "ALG-001",
+      "concept": "drug_allergy",
+      "standard_term": "Allergy (reported)",
+      "category": "allergy",
+      "te_simple": "అలర్జీ",
+      "english": [
+        "allergy",
+        "allergic",
+        "allergic to"
+      ],
+      "telugu": [
+        "అలర్జీ",
+        "పడదు",
+        "పడవు"
+      ],
+      "telangana": [
+        "సరిపడదు",
+        "సరిపోదు ఒంటికి"
+      ],
+      "roman": [
+        "allergy undi",
+        "padadu",
+        "saripadadu"
+      ],
+      "related": [
+        "SYM-030"
+      ]
+    },
+    {
+      "id": "MED-001",
+      "concept": "metformin",
+      "standard_term": "Metformin",
+      "category": "medication",
+      "te_simple": "మెట్‌ఫార్మిన్",
+      "english": [
+        "metformin",
+        "glycomet",
+        "glucophage"
+      ],
+      "telugu": [
+        "మెట్‌ఫార్మిన్",
+        "మెట్ఫార్మిన్",
+        "మెట్ ఫార్మిన్",
+        "గ్లైకోమెట్"
+      ],
+      "telangana": [],
+      "roman": [
+        "metphormin",
+        "metforman"
+      ],
+      "related": [
+        "COND-001"
+      ]
+    },
+    {
+      "id": "MED-002",
+      "concept": "glimepiride",
+      "standard_term": "Glimepiride",
+      "category": "medication",
+      "te_simple": "గ్లిమిపిరైడ్",
+      "english": [
+        "glimepiride",
+        "amaryl",
+        "glimy"
+      ],
+      "telugu": [
+        "గ్లిమిపిరైడ్",
+        "గ్లిమెపిరైడ్",
+        "అమరిల్"
+      ],
+      "telangana": [],
+      "roman": [
+        "glimipride"
+      ],
+      "related": [
+        "COND-001"
+      ]
+    },
+    {
+      "id": "MED-003",
+      "concept": "insulin",
+      "standard_term": "Insulin",
+      "category": "medication",
+      "te_simple": "ఇన్సులిన్",
+      "english": [
+        "insulin"
+      ],
+      "telugu": [
+        "ఇన్సులిన్",
+        "ఇన్సులిన్ ఇంజెక్షన్"
+      ],
+      "telangana": [
+        "షుగర్ సూది"
+      ],
+      "roman": [
+        "insulin injection"
+      ],
+      "related": [
+        "COND-001"
+      ]
+    },
+    {
+      "id": "MED-004",
+      "concept": "amlodipine",
+      "standard_term": "Amlodipine",
+      "category": "medication",
+      "te_simple": "అమ్లోడిపిన్",
+      "english": [
+        "amlodipine",
+        "amlong",
+        "stamlo"
+      ],
+      "telugu": [
+        "అమ్లోడిపిన్",
+        "ఆమ్లోడిపిన్"
+      ],
+      "telangana": [],
+      "roman": [
+        "amlodipin"
+      ],
+      "related": [
+        "COND-002"
+      ]
+    },
+    {
+      "id": "MED-005",
+      "concept": "telmisartan",
+      "standard_term": "Telmisartan",
+      "category": "medication",
+      "te_simple": "టెల్మిసార్టన్",
+      "english": [
+        "telmisartan",
+        "telma"
+      ],
+      "telugu": [
+        "టెల్మిసార్టన్",
+        "టెల్మా"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": [
+        "COND-002"
+      ]
+    },
+    {
+      "id": "MED-006",
+      "concept": "losartan",
+      "standard_term": "Losartan",
+      "category": "medication",
+      "te_simple": "లోసార్టన్",
+      "english": [
+        "losartan",
+        "losar"
+      ],
+      "telugu": [
+        "లోసార్టన్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": [
+        "COND-002"
+      ]
+    },
+    {
+      "id": "MED-007",
+      "concept": "atorvastatin",
+      "standard_term": "Atorvastatin",
+      "category": "medication",
+      "te_simple": "అటోర్వాస్టాటిన్",
+      "english": [
+        "atorvastatin",
+        "atorva",
+        "lipitor"
+      ],
+      "telugu": [
+        "అటోర్వాస్టాటిన్",
+        "అటోర్వా"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": []
+    },
+    {
+      "id": "MED-008",
+      "concept": "paracetamol",
+      "standard_term": "Paracetamol",
+      "category": "medication",
+      "te_simple": "పారాసిటమాల్",
+      "english": [
+        "paracetamol",
+        "acetaminophen",
+        "dolo",
+        "crocin",
+        "calpol"
+      ],
+      "telugu": [
+        "పారాసిటమాల్",
+        "పారాసెటమాల్",
+        "డోలో",
+        "క్రోసిన్"
+      ],
+      "telangana": [
+        "జ్వరం గోలీ",
+        "జొరం గోలి"
+      ],
+      "roman": [
+        "paracitamol"
+      ],
+      "related": [
+        "SYM-001"
+      ]
+    },
+    {
+      "id": "MED-009",
+      "concept": "aspirin",
+      "standard_term": "Aspirin (low dose)",
+      "category": "medication",
+      "te_simple": "ఆస్పిరిన్",
+      "english": [
+        "aspirin",
+        "ecosprin"
+      ],
+      "telugu": [
+        "ఆస్పిరిన్",
+        "ఎకోస్ప్రిన్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": []
+    },
+    {
+      "id": "MED-010",
+      "concept": "pantoprazole",
+      "standard_term": "Pantoprazole",
+      "category": "medication",
+      "te_simple": "పాంటోప్రజోల్",
+      "english": [
+        "pantoprazole",
+        "pantop",
+        "pan 40",
+        "pan-d",
+        "pan d"
+      ],
+      "telugu": [
+        "పాంటోప్రజోల్",
+        "పాంటాప్",
+        "పాన్ 40",
+        "పాన్ డి"
+      ],
+      "telangana": [
+        "గ్యాస్ గోలీ"
+      ],
+      "roman": [],
+      "related": [
+        "SYM-015"
+      ]
+    },
+    {
+      "id": "MED-011",
+      "concept": "omeprazole",
+      "standard_term": "Omeprazole",
+      "category": "medication",
+      "te_simple": "ఒమెప్రజోల్",
+      "english": [
+        "omeprazole",
+        "omez"
+      ],
+      "telugu": [
+        "ఒమెప్రజోల్",
+        "ఓమెజ్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": [
+        "SYM-015"
+      ]
+    },
+    {
+      "id": "MED-012",
+      "concept": "levothyroxine",
+      "standard_term": "Levothyroxine",
+      "category": "medication",
+      "te_simple": "థైరాయిడ్ మాత్ర",
+      "english": [
+        "levothyroxine",
+        "thyronorm",
+        "eltroxin",
+        "thyroxine"
+      ],
+      "telugu": [
+        "థైరోనార్మ్",
+        "లెవోథైరాక్సిన్"
+      ],
+      "telangana": [
+        "థైరాయిడ్ గోలీ"
+      ],
+      "roman": [],
+      "related": [
+        "COND-003"
+      ]
+    },
+    {
+      "id": "MED-013",
+      "concept": "cetirizine",
+      "standard_term": "Cetirizine",
+      "category": "medication",
+      "te_simple": "సెట్రిజిన్",
+      "english": [
+        "cetirizine",
+        "cetzine",
+        "okacet"
+      ],
+      "telugu": [
+        "సెట్రిజిన్",
+        "సెటిరిజిన్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": [
+        "SYM-009",
+        "SYM-030"
+      ]
+    },
+    {
+      "id": "MED-014",
+      "concept": "amoxicillin",
+      "standard_term": "Amoxicillin",
+      "category": "medication",
+      "te_simple": "అమాక్సిసిలిన్",
+      "english": [
+        "amoxicillin",
+        "amoxycillin",
+        "mox",
+        "augmentin"
+      ],
+      "telugu": [
+        "అమాక్సిసిలిన్",
+        "ఆగ్మెంటిన్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": []
+    },
+    {
+      "id": "MED-015",
+      "concept": "azithromycin",
+      "standard_term": "Azithromycin",
+      "category": "medication",
+      "te_simple": "అజిత్రోమైసిన్",
+      "english": [
+        "azithromycin",
+        "azithral",
+        "azee"
+      ],
+      "telugu": [
+        "అజిత్రోమైసిన్",
+        "అజిత్రాల్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": []
+    },
+    {
+      "id": "MED-016",
+      "concept": "ors",
+      "standard_term": "Oral rehydration solution",
+      "category": "medication",
+      "te_simple": "ఓఆర్ఎస్ నీళ్లు",
+      "english": [
+        "ors",
+        "electral",
+        "oral rehydration"
+      ],
+      "telugu": [
+        "ఓఆర్ఎస్",
+        "ఎలక్ట్రాల్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": [
+        "SYM-013"
+      ]
+    },
+    {
+      "id": "MED-017",
+      "concept": "vitamin_d",
+      "standard_term": "Vitamin D supplement",
+      "category": "medication",
+      "te_simple": "విటమిన్ డి",
+      "english": [
+        "vitamin d",
+        "cholecalciferol",
+        "uprise d3",
+        "d3 sachet"
+      ],
+      "telugu": [
+        "విటమిన్ డి"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": []
+    },
+    {
+      "id": "MED-018",
+      "concept": "calcium",
+      "standard_term": "Calcium supplement",
+      "category": "medication",
+      "te_simple": "కాల్షియం మాత్ర",
+      "english": [
+        "calcium",
+        "shelcal"
+      ],
+      "telugu": [
+        "కాల్షియం",
+        "షెల్కాల్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": []
+    },
+    {
+      "id": "MED-019",
+      "concept": "iron",
+      "standard_term": "Iron supplement",
+      "category": "medication",
+      "te_simple": "ఐరన్ మాత్ర",
+      "english": [
+        "iron tablet",
+        "ferrous",
+        "iron"
+      ],
+      "telugu": [
+        "ఐరన్ మాత్ర",
+        "ఐరన్"
+      ],
+      "telangana": [],
+      "roman": [],
+      "related": []
+    },
+    {
+      "id": "TIME-001",
+      "concept": "morning",
+      "standard_term": "Morning",
+      "category": "timing",
+      "te_simple": "పొద్దున",
+      "english": [
+        "morning",
+        "in the morning"
+      ],
+      "telugu": [
+        "ఉదయం",
+        "పొద్దున",
+        "పొద్దున్నే"
+      ],
+      "telangana": [
+        "పొద్దుగాల",
+        "పొద్దటి పూట"
+      ],
+      "roman": [
+        "podduna",
+        "poddunne",
+        "udayam",
+        "poddugala"
+      ],
+      "related": []
+    },
+    {
+      "id": "TIME-002",
+      "concept": "afternoon",
+      "standard_term": "Afternoon",
+      "category": "timing",
+      "te_simple": "మధ్యాహ్నం",
+      "english": [
+        "afternoon",
+        "noon",
+        "lunch"
+      ],
+      "telugu": [
+        "మధ్యాహ్నం"
+      ],
+      "telangana": [
+        "మధ్యానం",
+        "మాపటేల"
+      ],
+      "roman": [
+        "madhyahnam",
+        "madhyanam"
+      ],
+      "related": []
+    },
+    {
+      "id": "TIME-003",
+      "concept": "night",
+      "standard_term": "Night",
+      "category": "timing",
+      "te_simple": "రాత్రి",
+      "english": [
+        "night",
+        "at night",
+        "evening",
+        "dinner"
+      ],
+      "telugu": [
+        "రాత్రి",
+        "సాయంత్రం"
+      ],
+      "telangana": [
+        "రాత్రిపూట",
+        "రేత్రి"
+      ],
+      "roman": [
+        "raatri",
+        "ratri",
+        "rathri",
+        "sayantram"
+      ],
+      "related": []
+    },
+    {
+      "id": "TIME-004",
+      "concept": "bedtime",
+      "standard_term": "At bedtime",
+      "category": "timing",
+      "te_simple": "పడుకునే ముందు",
+      "english": [
+        "bedtime",
+        "before sleep",
+        "hs"
+      ],
+      "telugu": [
+        "పడుకునే ముందు",
+        "నిద్రపోయే ముందు"
+      ],
+      "telangana": [
+        "పండుకునే ముందు"
+      ],
+      "roman": [
+        "padukune mundu"
+      ],
+      "related": []
+    },
+    {
+      "id": "INS-001",
+      "concept": "after_food",
+      "standard_term": "After food",
+      "category": "instruction",
+      "te_simple": "భోజనం తర్వాత",
+      "english": [
+        "after food",
+        "after meals",
+        "after meal",
+        "after eating"
+      ],
+      "telugu": [
+        "భోజనం తర్వాత",
+        "తిన్న తర్వాత",
+        "తిన్నాక",
+        "అన్నం తిన్నాక"
+      ],
+      "telangana": [
+        "తిన్నంక",
+        "బువ్వ తిన్నంక",
+        "తిన్నాంక",
+        "food తర్వాత",
+        "food తరువాత",
+        "తిన్న తరువాత",
+        "భోజనం తరువాత"
+      ],
+      "roman": [
+        "food tarvata",
+        "food tharvatha",
+        "tinnaka",
+        "tinnanka",
+        "tinna tarvata"
+      ],
+      "related": []
+    },
+    {
+      "id": "INS-002",
+      "concept": "before_food",
+      "standard_term": "Before food",
+      "category": "instruction",
+      "te_simple": "భోజనానికి ముందు",
+      "english": [
+        "before food",
+        "before meals",
+        "before meal"
+      ],
+      "telugu": [
+        "భోజనానికి ముందు",
+        "తినే ముందు",
+        "తినకముందు"
+      ],
+      "telangana": [
+        "తినక ముందు",
+        "బువ్వ తినక ముందు",
+        "food ముందు",
+        "food కి ముందు"
+      ],
+      "roman": [
+        "food mundu",
+        "food mundhu",
+        "tinaka mundu",
+        "tine mundu"
+      ],
+      "related": []
+    },
+    {
+      "id": "INS-003",
+      "concept": "empty_stomach",
+      "standard_term": "On an empty stomach",
+      "category": "instruction",
+      "te_simple": "పరగడుపున",
+      "english": [
+        "empty stomach"
+      ],
+      "telugu": [
+        "ఖాళీ కడుపుతో",
+        "పరగడుపున",
+        "పరిగడుపున"
+      ],
+      "telangana": [
+        "పరిగడుపుల"
+      ],
+      "roman": [
+        "parigadupuna",
+        "paragadupuna",
+        "empty stomach lo"
+      ],
+      "related": []
+    },
+    {
+      "id": "FREQ-001",
+      "concept": "once_daily",
+      "standard_term": "Once daily",
+      "category": "frequency",
+      "te_simple": "రోజుకు ఒకసారి",
+      "english": [
+        "once daily",
+        "once a day",
+        "od",
+        "one time a day",
+        "daily once"
+      ],
+      "telugu": [
+        "రోజుకు ఒకసారి",
+        "రోజుకి ఒకసారి",
+        "రోజుకి ఒక్కసారి",
+        "రోజుకు ఒక్కసారి",
+        "రోజూ ఒకసారి",
+        "రోజుకొకసారి"
+      ],
+      "telangana": [
+        "దినాం ఒక్కసారి"
+      ],
+      "roman": [
+        "rojuki okasari",
+        "roju okasari",
+        "daily okasari"
+      ],
+      "related": []
+    },
+    {
+      "id": "FREQ-002",
+      "concept": "twice_daily",
+      "standard_term": "Twice daily",
+      "category": "frequency",
+      "te_simple": "రోజుకు రెండు సార్లు",
+      "english": [
+        "twice daily",
+        "twice a day",
+        "bd",
+        "bid",
+        "two times a day",
+        "morning and night"
+      ],
+      "telugu": [
+        "రోజుకు రెండు సార్లు",
+        "రోజుకి రెండుసార్లు",
+        "పొద్దున రాత్రి",
+        "ఉదయం రాత్రి"
+      ],
+      "telangana": [
+        "దినాం రెండుసార్లు",
+        "పొద్దుగాల రాత్రి"
+      ],
+      "roman": [
+        "rendu sarlu",
+        "rojuki rendu sarlu",
+        "podduna ratri",
+        "morning night"
+      ],
+      "related": []
+    },
+    {
+      "id": "FREQ-003",
+      "concept": "thrice_daily",
+      "standard_term": "Three times daily",
+      "category": "frequency",
+      "te_simple": "రోజుకు మూడు సార్లు",
+      "english": [
+        "thrice daily",
+        "three times a day",
+        "tds",
+        "tid"
+      ],
+      "telugu": [
+        "రోజుకు మూడు సార్లు",
+        "మూడుసార్లు"
+      ],
+      "telangana": [
+        "దినాం మూడుసార్లు"
+      ],
+      "roman": [
+        "moodu sarlu",
+        "rojuki moodu sarlu",
+        "mudu sarlu"
+      ],
+      "related": []
+    },
+    {
+      "id": "FREQ-004",
+      "concept": "as_needed",
+      "standard_term": "Only when needed",
+      "category": "frequency",
+      "te_simple": "అవసరమైనప్పుడే",
+      "english": [
+        "sos",
+        "as needed",
+        "when needed",
+        "if needed",
+        "prn"
+      ],
+      "telugu": [
+        "అవసరమైతే",
+        "అవసరమైనప్పుడు",
+        "అవసరం ఉంటేనే"
+      ],
+      "telangana": [
+        "అవసరమైతేనే"
+      ],
+      "roman": [
+        "avasaram aite",
+        "avasaramaite"
+      ],
+      "related": []
+    }
+  ]
+}

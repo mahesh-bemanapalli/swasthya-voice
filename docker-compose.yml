@@ -1,0 +1,30 @@
+# One-command startup:  docker compose up --build   →  http://localhost:8080
+# Works with an empty / missing .env (demo mode); add keys to .env to enable cloud ASR, Gemini and TTS.
+services:
+  firebase-emulator:
+    build: ./emulator
+    ports:
+      - "8081:8081" # Firestore
+      - "9099:9099" # Auth
+      - "4000:4000" # Emulator UI (inspect stored records)
+
+  app:
+    build: .
+    depends_on:
+      - firebase-emulator
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8080"
+      FIREBASE_USE_EMULATORS: "true"
+      # Host the BROWSER uses to reach the emulators (ports are published on localhost).
+      FIREBASE_EMULATOR_HOST: "localhost"
+      FIRESTORE_EMULATOR_PORT: "8081"
+      AUTH_EMULATOR_PORT: "9099"
+    ports:
+      - "8080:8080"
+    # Only used when ASR_SAVE_AUDIO_DIR=/captures is set in .env (local recogniser testing).
+    volumes:
+      - ./eval/captures:/captures
+    restart: unless-stopped

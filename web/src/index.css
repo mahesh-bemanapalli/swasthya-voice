@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Inter", system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: #f6f7f4;
+  color: #1c2321;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Telugu text needs a little more line height to keep vowel signs legible for elderly readers. */
+.te {
+  font-family: var(--font-telugu);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  100% { box-shadow: 0 0 0 22px rgba(220, 38, 38, 0); }
+}
+.recording-ring {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
