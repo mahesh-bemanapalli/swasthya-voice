@@ -15,7 +15,7 @@ Built for **Build for Bharat – Hackathon 2026**. This is a prototype, not a cl
 | | |
 |---|---|
 | **Run it** | `docker compose up --build` → open **http://localhost:8080** (first build ~5–10 min). No keys needed. |
-| **Live demo** | _Link and access code are in the submission form._ The first visit may take ~20 s to wake up. |
+| **Live demo** | **https://swasthya-voice.purpleflower-a2e4aed8.centralindia.azurecontainerapps.io** (all AI features on). The first visit may take ~20 s to wake up. |
 | **Demo video** | _Link in the submission form._ Recorded with all AI keys enabled. |
 | **Best browser** | Microsoft Edge (free Telugu voice; microphone). |
 

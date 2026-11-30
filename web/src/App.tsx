@@ -124,7 +124,15 @@ export default function App() {
       <main className="mx-auto max-w-7xl space-y-4 px-4 py-5">
         {(showConfig || (!user && h.missing.length > 0)) && (
           <Notice tone="sky">
-            <div className="mb-1 font-semibold">Setup status</div>
+            <div className="mb-1 font-semibold">
+              {h.missing.length > 0 ? "Running in demo mode — no API keys needed" : "Setup status — all AI features on"}
+            </div>
+            {h.missing.length > 0 && (
+              <p className="mb-1 text-xs">
+                Everything works: try the doctor sample phrases, approve, then ask as the patient. Optional keys (for the
+                microphone and AI voice) can be added to <code>.env</code> later:
+              </p>
+            )}
             <ul className="list-disc space-y-0.5 pl-5 text-xs">
               {h.missing.map((m) => (
                 <li key={m}>{m}</li>
